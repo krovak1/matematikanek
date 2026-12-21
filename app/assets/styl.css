@@ -1,0 +1,43 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#dff3ff;font-family:system-ui,sans-serif;color:#2b3a4a;overflow:hidden}
+#app{height:100%;overflow-y:auto;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.hlava{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#fff;box-shadow:0 2px 8px #0002;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:800;color:#1cb0f6}.body{font-size:22px;font-weight:700}
+.ozub{background:#eef3f7;border-radius:50%;width:44px;height:44px;font-size:22px}
+.mapa{display:flex;flex-direction:column;align-items:center;gap:22px;padding:26px 0 60px}
+.uzel{display:flex;flex-direction:column;align-items:center}
+.kruh{width:96px;height:96px;border-radius:50%;font-size:46px;box-shadow:0 8px 0 #0003;transition:transform .1s}
+.kruh:active{transform:translateY(6px);box-shadow:0 2px 0 #0003}
+.kruh.zlato{outline:6px solid #ffc800}.kruh.zam{box-shadow:0 8px 0 #0002}
+.nazev{font-weight:800;font-size:19px;margin-top:10px}.hv{font-size:20px;letter-spacing:2px}
+.lh{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.x{background:none;font-size:28px;color:#8a99a8;width:44px;height:44px}
+.pruh{flex:1;height:18px;border-radius:9px;background:#fff;overflow:hidden}.pruh div{height:100%;background:#58cc02;border-radius:9px;transition:width .3s}
+.telo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:8px 16px;min-height:0}
+.otazka{font-size:30px;font-weight:800;text-align:center}
+.rep{background:#fff;border-radius:50%;width:48px;height:48px;font-size:24px;vertical-align:middle;box-shadow:0 3px 0 #0002}
+.vizual{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;min-height:60px}
+.skup{display:flex;flex-direction:column;gap:4px;align-items:center}.rad{display:flex;gap:4px}
+.o{position:relative;font-size:clamp(30px,8vmin,56px);line-height:1.1}.o.x{opacity:.25;filter:grayscale(1)}
+.o b{position:absolute;right:-2px;top:-4px;background:#1cb0f6;color:#fff;border-radius:50%;min-width:24px;height:24px;font-size:15px;text-align:center;line-height:24px}
+.znak{font-size:48px;font-weight:800;color:#ff9600;margin:0 10px}
+.rovnice,.rada{display:flex;gap:14px;font-size:54px;font-weight:800;align-items:center}
+.rada span{background:#fff;border-radius:14px;min-width:64px;padding:6px 10px;text-align:center;box-shadow:0 4px 0 #0002}.otaz{color:#ff9600}
+.tvar{width:clamp(110px,26vmin,190px)}.hod{width:clamp(180px,40vmin,280px)}
+.mozn{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:560px}
+.mozn.znamenka{grid-template-columns:1fr 1fr 1fr}
+.mz{background:#fff;border-radius:20px;min-height:84px;font-size:38px;font-weight:800;box-shadow:0 5px 0 #0002;padding:8px;display:flex;align-items:center;justify-content:center}
+.mz:active{transform:translateY(4px);box-shadow:0 1px 0 #0002}
+.mz.dobre{background:#d7ffb8;outline:4px solid #58cc02}.mz.spatne{background:#ffdfe0;outline:4px solid #ff4b4b;animation:tras .35s}
+.mozn.skupiny .mz{min-height:150px}
+@keyframes tras{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.pata{min-height:110px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:26px;font-weight:800}
+.pata.ok{background:#d7ffb8;color:#43a102}.pata.bad{background:#ffdfe0;color:#d33}
+.dal{background:#58cc02;color:#fff;border-radius:16px;padding:16px 28px;font-size:24px;font-weight:800;box-shadow:0 5px 0 #43a102}
+.pata.bad .dal{background:#ff4b4b;box-shadow:0 5px 0 #c33}
+.stred{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;font-size:26px;font-weight:700}
+.velky{font-size:90px}.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:20}
+.okno{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;text-align:center;font-size:24px;font-weight:700;max-width:90%}
+.tl{background:#eef3f7;border-radius:16px;padding:14px 22px;font-size:22px;font-weight:700;box-shadow:0 4px 0 #0002}

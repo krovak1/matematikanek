@@ -1,0 +1,32 @@
+name: APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sestav:
+    runs-on: ubuntu-24.04
+    env:
+      KLIC: ${{ secrets.MATEMATIKANEK_KLIC }}
+      HESLO: ${{ secrets.MATEMATIKANEK_HESLO }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Podpisovy klic
+        id: klic
+        run: |
+          if [ -z $KLIC ] || [ -z $HESLO ]; then echo ::warning::Chybi Secrets MATEMATIKANEK_KLIC a MATEMATIKANEK_HESLO, APK se nesestavi.; exit 0; fi
+          bash nastroje/klic-z-githubu.sh
+          echo mam=ano >> $GITHUB_OUTPUT
+      - if: steps.klic.outputs.mam == 'ano'
+        run: sudo apt-get update && sudo apt-get install -y aapt apksigner zipalign dalvik-exchange libandroid-23-java default-jdk-headless
+      - if: steps.klic.outputs.mam == 'ano'
+        run: bash sestav-apk.sh
+      - name: Vydani
+        if: steps.klic.outputs.mam == 'ano'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          V=$(tr -d '[:space:]' < VERSION)
+          gh release view v$V >/dev/null 2>&1 || gh release create v$V --target $GITHUB_SHA --title Matematikanek-$V --notes 'Stahnete APK do mobilu nebo tabletu a otevrete ho.'
+          gh release upload v$V vystup/Matematikanek-$V.apk --clobber
