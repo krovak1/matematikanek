@@ -136,3 +136,12 @@ body.t6{background:linear-gradient(#0b1f3a 0%,#124e66 50%,#2a9d8f 100%)}
 
 #app>.hlava,#app>.tabs,#app>.vyz,#app>.mapa{flex:none}
 .vyz{min-height:58px;line-height:1.2;white-space:nowrap;padding:12px 26px}
+
+.med .oko{transform-box:fill-box;transform-origin:center;animation:mrk 4.6s infinite}
+@keyframes mrk{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+
+.hlava{gap:8px;flex-wrap:nowrap}.logo{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:clip}
+@media (max-width:560px){.logo{visibility:hidden;font-size:0}}
+.hlava .ozub{width:42px;height:42px;font-size:20px}
+.sf{font-style:normal;color:#2b3a5530;text-shadow:none}.sf.on{color:#ffb300;text-shadow:0 2px 0 #c98400}
+.hv{letter-spacing:1px}

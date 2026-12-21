@@ -12,9 +12,10 @@ Android aplikace (mobil i tablet) pro děti: matematika jako hra, česky. Bez re
 
 ## Dabing a sestavení
 ```
-bash START.sh
+bash sestav-lokalne.sh     # APK vznikne u tebe ve složce vystup/
+bash nahraj-na-github.sh   # nahraje na GitHub, APK sestaví GitHub Actions
 ```
-Skript nainstaluje potřebné balíčky (Fedora, `dnf`), stáhne hlasy, namluví zvuky, vytvoří podpisový klíč, nahraje změny na GitHub a APK sestaví GitHub Actions.
+Oba skripty (Fedora, `dnf`) nainstalují potřebné nástroje, namluví chybějící zvuky a použijí stejný podpisový klíč v `~/matematikanek-klic`.
 
 ## Úpravy
 | Co | Kde |

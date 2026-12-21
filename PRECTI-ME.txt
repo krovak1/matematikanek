@@ -1,12 +1,19 @@
-MATEMATIKANEK pro Fedoru
+MATEMATIKANEK pro Fedoru - dva skripty
 
-1) Rozbal zip (starou slozku smaz nebo prepis).
-2) V terminalu v rozbalene slozce spust:   bash START.sh
+Rozbal zip do ~/Plocha/matematikanek a v ni spust JEDEN z nich:
 
-Skript: nainstaluje vse pres dnf, prihlasi te na GitHub, pouzije tuto slozku jako projekt,
-stahne hlas, namluvi vsechny zvuky (je jich asi 700, prvni beh trva dlouho), vytvori klic,
-nastavi GitHub Secrets a nahraje vse. APK pak sestavi GitHub (1-3 minuty):
-https://github.com/krovak1/matematikanek/releases
+1) bash sestav-lokalne.sh
+   Sestavi APK primo u tebe (vystup/Matematikanek-<verze>.apk). Poprve stahne Android SDK (asi 1 GB).
+   S parametrem "instaluj" aplikaci rovnou nahraje do telefonu pres USB (zapni ladeni USB).
 
-Kdyz se neco preruší, spust skript znovu - hotove veci preskoci.
-Slozku ~/matematikanek-klic si zalohuj.
+2) bash nahraj-na-github.sh
+   Nahraje projekt na GitHub (krovak1/matematikanek), nastavi klic a GitHub APK sestavi sam:
+   https://github.com/krovak1/matematikanek/releases
+
+Oba skripty nejdriv namluvi chybejici zvuky (parametr "bez-dabingu" to preskoci).
+Podpisovy klic je v ~/matematikanek-klic - ZALOHUJ SI HO. Oba skripty pouzivaji stejny klic,
+takze se APK z GitHubu a lokalni APK daji instalovat jedno pres druhe.
+
+HLAS: vychozi je zdarma a bez klice - Microsoft cs-CZ-VlastaNeural (zena) pres knihovnu edge-tts.
+Doladeni (volitelne, pred spustenim):  export HLAS_RYCHLOST=-12%   export HLAS_VYSKA=+3Hz
+Placena varianta ElevenLabs "Kristyna": export HLAS=elevenlabs ELEVENLABS_API_KEY=... (viz napoveda v nastroje/namluv_cloud.py)
