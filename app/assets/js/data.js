@@ -10,9 +10,26 @@ var DES=['desítka','desítky','desítek'],JED=['jednotka','jednotky','jednotek'
 var VYR=[['jablko','jablka','jablek'],['kulička','kuličky','kuliček'],['bonbon','bonbony','bonbonů'],['samolepka','samolepky','samolepek'],['auto','auta','aut'],['pastelka','pastelky','pastelek']];
 var JMENA=[{n:'Anička',d:'Aničce',z:1},{n:'Maruška',d:'Marušce',z:1},{n:'Honzík',d:'Honzíkovi',z:0},{n:'Péťa',d:'Péťovi',z:0}];
 var UJ={m:['metr','metry','metrů'],cm:['centimetr','centimetry','centimetrů'],mm:['milimetr','milimetry','milimetrů'],dm:['decimetr','decimetry','decimetrů'],km:['kilometr','kilometry','kilometrů'],kg:['kilogram','kilogramy','kilogramů'],g:['gram','gramy','gramů'],h:['hodina','hodiny','hodin'],min:['minuta','minuty','minut'],s:['sekunda','sekundy','sekund'],l:['litr','litry','litrů'],dl:['decilitr','decilitry','decilitrů']};
-var CHVALA=['Správně!','Skvěle!','Výborně!','Šikulka!','Bezva!'];
+
 var FRAZE=['Kolik jich je?','Najdi číslo','Kde je víc?','Kde je méně?','Kolik je','plus','minus','krát','děleno','se rovná','kolik','a','Které znaménko patří doprostřed?','Které číslo chybí?','Jaký je to tvar?','Kolik má stran?','Kolik je hodin?','Které číslo je sudé?','Které číslo je liché?','Kolik korun je to dohromady?','Jaký je obvod čtverce?','Jaký je obvod obdélníku?','Jaký je obsah čtverce?','Jaký je obsah obdélníku?','Jaká část je vybarvená?','Které číslo je zapsané římskými číslicemi?','Zaokrouhli','na desítky.','na stovky.','na tisíce.','Rozděl','na','stejné díly. Kolik je v jednom dílu?','Jaký je zbytek po dělení','Jaká je hodnota číslice','v čísle','Které číslo má','Které číslo je větší?','Které desetinné číslo se rovná zlomku na obrázku?','celá','Kolik procent je jedna polovina?','Kolik procent je jedna čtvrtina?','Kolik procent je jedna desetina?','Kolik procent je tři čtvrtiny?','Kolik procent je jedna pětina?','Které číslo je násobkem čísla v rámečku?','Které číslo je prvočíslo?','Jaký je objem kvádru?','Který sloupec je nejvyšší?','Kolik je všeho dohromady?','Dostala ještě','Dostal ještě','Dala kamarádovi','Dal kamarádovi','V každé krabici je','krabicích?','Rozdělí je stejně mezi','děti.','dětí.','Kolik jich dostane každé dítě?','Do jaké třídy chodíš?','Hotovo!','Skoro!','Nevadí, zkusíme to ještě','Matematikánek','Ukaž, co umíš!'];
 FRAZE=FRAZE.concat(['Odpověď je','kruh','čtverec','obdélník','trojúhelník','pětiúhelník','šestiúhelník']);
+var VAR={
+kolikjich:['Kolik jich je?','Kolik jich vidíš?','Spočítej, kolik jich je.','Kolik jich tady je?','Spočítej je všechny.','Kolik jich napočítáš?'],
+kolikje:['Kolik je','Kolik vyjde','Spočítej','Vypočítej','Zkus spočítat'],
+najdi:['Najdi číslo','Ukaž číslo','Klepni na číslo','Kde je číslo'],
+vic:['Kde je víc?','Kde je větší počet?','Kterých je víc?'],
+mene:['Kde je méně?','Kde je menší počet?','Kterých je méně?'],
+chybi:['Které číslo chybí?','Jaké číslo tady chybí?','Doplň chybějící číslo.'],
+tvar:['Jaký je to tvar?','Co je to za tvar?','Jak se tenhle tvar jmenuje?'],
+hodin:['Kolik je hodin?','Kolik hodin ukazují hodiny?','Jaký je čas na hodinách?'],
+stran:['Kolik má stran?','Kolik stran to má?','Spočítej strany. Kolik jich je?'],
+chvala:['Správně!','Skvěle!','Výborně!','Šikulka!','Bezva!','Paráda!','Pěkně!','Tak je to správně!','Hurá, to je ono!','Ty to umíš!','Přesně tak!','Tleskám ti!'],
+nevadi:['Nevadí, zkusíme to ještě','To nevadí, zkus to znovu','Skoro! Zkusíme to ještě jednou','Chybička se stane, zkus to znovu','Nevadí, příště to půjde','Pomalu a v klidu, zkusíme to znovu'],
+hotovo:['Hotovo!','Máš to za sebou!','Lekce splněna!','Povedlo se!','Úžasné!'],
+skoro:['Skoro!','Příště to dáš!','Zkus to ještě jednou!','Už to skoro umíš!']};
+var CHVALA=VAR.chvala;
+function V(k){var l=VAR[k];return l[Math.floor(Math.random()*l.length)];}
+for(var vk in VAR)FRAZE=FRAZE.concat(VAR[vk]);
 var DNYP=['pondělí','úterý','středě','čtvrtku','pátku','sobotě','neděli'],DNYV=['pondělím','úterým','středou','čtvrtkem','pátkem','sobotou','nedělí'];
 var MESP=['lednu','únoru','březnu','dubnu','květnu','červnu','červenci','srpnu','září','říjnu','listopadu','prosinci'],MESV=['lednem','únorem','březnem','dubnem','květnem','červnem','červencem','srpnem','zářím','říjnem','listopadem','prosincem'];
 FRAZE=FRAZE.concat(['Které číslo je za číslem','Které číslo je před číslem','Kolik je dvojnásobek čísla','Kolik je polovina čísla','Jaký den je po','Jaký den je před','Který měsíc je po','Který měsíc je před','Co patří na další místo?','Co sem nepatří?','Které číslo ukazuje šipka?','Jaký je průměr čísel','Jaký je tento úhel?','Jaké jsou souřadnice bodu?','Kolik je součet zlomků?','deset procent z čísla','dvacet procent z čísla','dvacet pět procent z čísla','padesát procent z čísla','sedmdesát pět procent z čísla','na druhou','na třetí','Jaký je největší společný dělitel čísel','Jaký je nejmenší společný násobek čísel','iks','sešity stojí','korun. Kolik stojí','sešitů?','Jaký je obsah trojúhelníku?','Jaký je průměr kružnice, když poloměr je','Jaký je poloměr kružnice, když průměr je','na desetiny.','na celá čísla.','na desetisíce.','na statisíce.']);

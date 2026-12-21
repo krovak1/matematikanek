@@ -36,7 +36,7 @@ function grp(n,e,x){var h=`<div class='skup${n>10?' mid':''}'>`;for(var i=0;i<n;
 function mrizka(a,b,e){var h=`<div class='skup mn'>`;for(var i=0;i<a;i++){h+=`<div class='rad'>`;for(var j=0;j<b;j++)h+=`<span class='o' style='animation-delay:${(i*b+j)*0.03}s'>${e}</span>`;h+='</div>';}return h+'</div>';}
 function numOpts(c,lo,hi,k){var s=[c],g=0;while(s.length<k&&g++<200){var v=c+R(-3,3);if(v>=lo&&v<=hi&&s.indexOf(v)<0)s.push(v);}for(var v2=lo;s.length<k&&v2<=hi;v2++)if(s.indexOf(v2)<0)s.push(v2);return shuffle(s).map(function(v){return{h:''+v,ok:v===c};});}
 function nOpts(c,neg,suf){suf=suf||'';var d=[1,-1,2,-2];if(Math.abs(c)>=10)d.push(5,-5,10,-10);if(Math.abs(c)>=150)d.push(100,-100,50,-50);if(Math.abs(c)>=1500)d.push(1000,-1000);var s=[c];shuffle(d).forEach(function(x){var v=c+x;if(s.length<4&&(neg||v>=0)&&s.indexOf(v)<0)s.push(v);});var k=1;while(s.length<4){if(s.indexOf(c+k)<0)s.push(c+k);k++;}return shuffle(s).map(function(v){return{h:fm(v)+suf,ok:v===c};});}
-function eq(a,op,b){return{q:fm(a)+' '+op+' '+fm(b)+' = ?',s:['Kolik je',a,OPW[op],b]};}
+function eq(a,op,b){return{q:fm(a)+' '+op+' '+fm(b)+' = ?',s:[V('kolikje'),a,OPW[op],b]};}
 function mk(t){if(!t.q)t.q=t.s.map(function(x){return typeof x=='number'?fm(x):typeof x=='object'?x.d:x;}).join(' ');return t;}
 function frac(k,n){return `<span class='zl'><b>${k}</b><i>${n}</i></span>`;}
 function dec(v,p){return (v/Math.pow(10,p)).toFixed(p).replace('.',',');}
@@ -52,9 +52,9 @@ function roman(n){var m=[[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'
 function F(v,n){return SK(n,v);}
 /* ---------- generátory ---------- */
 var G={
-count:function(lo,hi){hi=Math.min(20,hi+BOOST*4);lo=Math.min(lo+BOOST*2,hi);var n=R(lo,hi),e=pick(OBJ);return{key:'c'+n+e,s:['Kolik jich je?'],v:grp(n,e),tap:1,o:numOpts(n,0,Math.max(hi,5),4)};},
-cislo:function(max){var n=R(0,max);return{key:'n'+n,s:['Najdi číslo',n],v:`<div class='velke'>🔎</div>`,o:numOpts(n,0,max,4)};},
-vice:function(max,mene){max+=BOOST*3;var a=R(1,max),b=R(1,max);if(a==b)b=a<max?a+1:a-1;var e=pick(OBJ);return{key:'v'+a+'_'+b+mene,s:[mene?'Kde je méně?':'Kde je víc?'],cls:'skupiny',o:shuffle([{h:grp(a,e),ok:mene?a<b:a>b},{h:grp(b,e),ok:mene?b<a:b>a}])};},
+count:function(lo,hi){hi=Math.min(20,hi+BOOST*4);lo=Math.min(lo+BOOST*2,hi);var n=R(lo,hi),e=pick(OBJ);return{key:'c'+n+e,s:[V('kolikjich')],v:grp(n,e),tap:1,o:numOpts(n,0,Math.max(hi,5),4)};},
+cislo:function(max){var n=R(0,max);return{key:'n'+n,s:[V('najdi'),n],v:`<div class='velke'>🔎</div>`,o:numOpts(n,0,max,4)};},
+vice:function(max,mene){max+=BOOST*3;var a=R(1,max),b=R(1,max);if(a==b)b=a<max?a+1:a-1;var e=pick(OBJ);return{key:'v'+a+'_'+b+mene,s:[V(mene?'mene':'vic')],cls:'skupiny',o:shuffle([{h:grp(a,e),ok:mene?a<b:a>b},{h:grp(b,e),ok:mene?b<a:b>a}])};},
 scit:function(max,vis){max+=BOOST*5;if(BOOST)vis=false;var a=R(1,max-1),b=R(1,max-a),e=pick(OBJ),t=eq(a,'+',b);t.key='s'+a+'+'+b;t.v=vis?grp(a,e)+`<div class='znak'>+</div>`+grp(b,e):'';t.o=numOpts(a+b,0,max,4);return t;},
 odc:function(max,vis){max+=BOOST*5;if(BOOST)vis=false;var a=R(2,max),b=R(1,a),e=pick(OBJ),t=eq(a,'−',b);t.key='o'+a+'-'+b;t.v=vis?grp(a,e,b):'';t.o=numOpts(a-b,0,max,4);return t;},
 por:function(max){max=max*(1+2*BOOST);var a=R(0,max),b=Math.random()<0.2?a:R(0,max);return{key:'p'+a+'_'+b,s:[a,'a',b,'Které znaménko patří doprostřed?'],q:'Které znaménko patří doprostřed?',v:`<div class='rovnice'><span>${a}</span><span class='otaz'>?</span><span>${b}</span></div>`,cls:'znamenka',o:[{h:'&lt;',ok:a<b},{h:'=',ok:a==b},{h:'&gt;',ok:a>b}]};},
@@ -62,18 +62,18 @@ rada:function(d){var st,s;if(d==0){st=1;s=R(0,6);}else if(d==1){st=pick([2,-1]);
 if(BOOST){s+=BOOST*7;st*=2;}
 var arr=[],i;for(i=0;i<5;i++)arr.push(s+i*st);var mi=R(1,3),ans=arr[mi];
 var cand=shuffle([ans+Math.abs(st),ans-Math.abs(st),ans+1,ans-1,ans+2,ans+3].filter(function(v,k,a){return v>=0&&v!=ans&&a.indexOf(v)==k;})).slice(0,3);
-return{key:'r'+arr.join(',')+mi,s:arr.map(function(v,k){return k==mi?'kolik':v;}).concat(['Které číslo chybí?']),q:'Které číslo chybí?',v:`<div class='rada'>`+arr.map(function(v,k){return k==mi?`<span class='otaz'>?</span>`:`<span>${v}</span>`;}).join('')+'</div>',o:shuffle([ans].concat(cand)).map(function(v){return{h:''+v,ok:v===ans};})};},
+return{key:'r'+arr.join(',')+mi,s:arr.map(function(v,k){return k==mi?'kolik':v;}).concat([V('chybi')]),q:V('chybi'),v:`<div class='rada'>`+arr.map(function(v,k){return k==mi?`<span class='otaz'>?</span>`:`<span>${v}</span>`;}).join('')+'</div>',o:shuffle([ans].concat(cand)).map(function(v){return{h:''+v,ok:v===ans};})};},
 dopl:function(t){t=t*(1+BOOST);var a=R(1,t-1),e=pick(OBJ);return{key:'d'+a+'_'+t,s:[a,'plus','kolik','se rovná',t],q:a+' + ? = '+t,v:grp(a,e),o:numOpts(t-a,0,t,4)};},
 tvar:function(d){var c=pick(['#ff4b4b','#1cb0f6','#58cc02','#ff9600','#ce82ff']);
 var all=[{n:'kruh',s:0,f:kruh},{n:'čtverec',s:4,f:function(c){return poly(4,c);}},{n:'obdélník',s:4,f:obd},{n:'trojúhelník',s:3,f:function(c){return poly(3,c);}},{n:'pětiúhelník',s:5,f:function(c){return poly(5,c);}},{n:'šestiúhelník',s:6,f:function(c){return poly(6,c);}}];
 var pool=d==0?all.slice(0,4):all,t=pick(pool);
-if(d>=1&&t.s>0&&Math.random()<0.5)return{key:'t'+t.n+'s',s:['Kolik má stran?'],v:t.f(c),o:numOpts(t.s,3,7,4)};
-return{key:'t'+t.n,s:['Jaký je to tvar?'],v:t.f(c),cls:'skupiny',o:shuffle([t].concat(shuffle(pool.filter(function(x){return x!==t;})).slice(0,3))).map(function(x){return{h:x.n,ok:x===t};})};},
+if(d>=1&&t.s>0&&Math.random()<0.5)return{key:'t'+t.n+'s',s:[V('stran')],v:t.f(c),o:numOpts(t.s,3,7,4)};
+return{key:'t'+t.n,s:[V('tvar')],v:t.f(c),cls:'skupiny',o:shuffle([t].concat(shuffle(pool.filter(function(x){return x!==t;})).slice(0,3))).map(function(x){return{h:x.n,ok:x===t};})};},
 hod:function(d,mm,five){var h=R(1,12),m=0;if(mm)m=pick([0,15,30,45]);else if(d==1)m=pick([0,30]);else if(d==2)m=pick([0,15,30,45]);if(five||BOOST)m=pick([0,5,10,15,20,25,30,35,40,45,50,55]);
 function f(h,m){return h+':'+(m<10?'0':'')+m;}
 var ok=f(h,m),s=[ok];[f(h,m==0?30:0),f(h%12+1,m),f(h==1?12:h-1,m)].forEach(function(x){if(s.indexOf(x)<0)s.push(x);});
 while(s.length<4){var x=f(R(1,12),pick([0,30]));if(s.indexOf(x)<0)s.push(x);}
-return{key:'h'+ok,s:['Kolik je hodin?'],v:hodiny(h,m),o:shuffle(s).map(function(x){return{h:x,ok:x===ok};})};},
+return{key:'h'+ok,s:[V('hodin')],v:hodiny(h,m),o:shuffle(s).map(function(x){return{h:x,ok:x===ok};})};},
 arit:function(op,r1,r2,vis){var a,b,ans,mu=BOOST?Math.pow(3,BOOST):1;if(op=='+'||op=='−'){r1=[r1[0],r1[1]*mu];r2=[r2[0],r2[1]*mu];}else{r1=[r1[0],r1[1]*mu];r2=[r2[0],r2[1]+BOOST*3];}
 if(op=='+'){a=R(r1[0],r1[1]);b=R(r2[0],r2[1]);ans=a+b;}
 else if(op=='−'){a=R(r1[0],r1[1]);b=R(r2[0],Math.min(r2[1],a));ans=a-b;}
@@ -100,7 +100,7 @@ zap:function(){var a=R(-9-BOOST*10,9+BOOST*10),b=R(1,9+BOOST*10),plus=Math.rando
 rim:function(mx){mx+=BOOST*30;var n=R(1,mx);return{key:'ri'+n,s:['Které číslo je zapsané římskými číslicemi?'],v:`<div class='rim'>${roman(n)}</div>`,o:numOpts(n,Math.max(1,n-4),n+4,4)};},
 desc:function(mode){if(mode==0){var a=R(1,99),b=R(1,99);if(a==b)b++;var x=dec(a,pick([1,2])),y=dec(b,pick([1,2]));var fa=parseFloat(x.replace(',','.')),fb=parseFloat(y.replace(',','.'));if(fa==fb)return G.desc(0);return{key:'dc'+x+y,s:[{d:x},'a',{d:y},'Které číslo je větší?'],q:'Které číslo je větší?',v:'',cls:'skupiny',o:shuffle([{h:x,ok:fa>fb},{h:y,ok:fb>fa}])};}
 var p=R(1,2),a2=R(11,99),b2=R(11,99),x2=dec(a2*(p==1?1:1),1),y2=dec(b2,1),t=eq(0,'+',0);var A1=a2/10,B1=b2/10;var sum=Math.round((A1+B1)*10);
-return{key:'ds'+a2+'_'+b2,s:['Kolik je',{d:x2},'plus',{d:y2}],q:x2+' + '+y2+' = ?',o:shuffle([sum,sum+1,sum-1,sum+10]).map(function(v){return{h:dec(v,1),ok:v===sum};})};},
+return{key:'ds'+a2+'_'+b2,s:[V('kolikje'),{d:x2},'plus',{d:y2}],q:x2+' + '+y2+' = ?',o:shuffle([sum,sum+1,sum-1,sum+10]).map(function(v){return{h:dec(v,1),ok:v===sum};})};},
 zd:function(){var P=[[1,2,'0,5'],[1,4,'0,25'],[3,4,'0,75'],[1,5,'0,2'],[1,10,'0,1'],[3,10,'0,3']],p=pick(P),o=shuffle(P.filter(function(x){return x!==p;})).slice(0,3).map(function(x){return{h:x[2],ok:false};});o.push({h:p[2],ok:true});return{key:'zd'+p[2],s:['Které desetinné číslo se rovná zlomku na obrázku?'],v:frac(p[0],p[1]),o:shuffle(o)};},
 proc:function(){var P=[['Kolik procent je jedna polovina?',50],['Kolik procent je jedna čtvrtina?',25],['Kolik procent je jedna desetina?',10],['Kolik procent je tři čtvrtiny?',75],['Kolik procent je jedna pětina?',20]],p=pick(P);return{key:'pr'+p[1],s:[p[0]],o:shuffle([50,25,10,75,20,100].filter(function(v){return v!=p[1];})).slice(0,3).concat([p[1]]).map(function(v){return{h:v+' %',ok:v===p[1]};}).sort(function(){return Math.random()-0.5;})};},
 nasobky:function(){if(Math.random()<0.35){var pr=[2,3,5,7,11,13,17,19,23,29,31],nepr=[9,15,21,25,27,33,35,39,45,49,51],p=pick(pr),o=[p].concat(shuffle(nepr).slice(0,3));return{key:'pm'+p,s:['Které číslo je prvočíslo?'],o:shuffle(o).map(function(v){return{h:''+v,ok:v===p};})};}
@@ -131,7 +131,7 @@ function kruhSvg(txt,diam){return `<svg class='kol' viewBox='0 0 120 120'><circl
 Object.assign(G,{
 pred:function(max){var za=Math.random()<0.5,n=R(za?0:1,max-(za?1:0));return{key:'pr'+n+za,s:[za?'Které číslo je za číslem':'Které číslo je před číslem',n],q:(za?'Které číslo je za číslem ':'Které číslo je před číslem ')+n+'?',o:numOpts(za?n+1:n-1,0,max,4)};},
 dvoj:function(max,mode){max=max*(1+BOOST);var pul=mode==1||(mode==2&&Math.random()<0.5);if(pul){var r=R(1,Math.floor(max/2));return{key:'dp'+r,s:['Kolik je polovina čísla',r*2],o:nOpts(r)};}var a=R(1,Math.floor(max/2));return{key:'dd'+a,s:['Kolik je dvojnásobek čísla',a],o:nOpts(a*2)};},
-tri:function(max){max=max*(1+BOOST);var a=R(1,max-2),b=R(1,max-a-1),c=R(1,max-a-b);return{key:'t3'+a+'_'+b+'_'+c,q:fm(a)+' + '+fm(b)+' + '+fm(c)+' = ?',s:['Kolik je',a,'plus',b,'plus',c],o:nOpts(a+b+c)};},
+tri:function(max){max=max*(1+BOOST);var a=R(1,max-2),b=R(1,max-a-1),c=R(1,max-a-b);return{key:'t3'+a+'_'+b+'_'+c,q:fm(a)+' + '+fm(b)+' + '+fm(c)+' = ?',s:[V('kolikje'),a,'plus',b,'plus',c],o:nOpts(a+b+c)};},
 nezn:function(op,max){max=max*(1+BOOST*2);var a,b,c;if(op=='+'){a=R(1,max-1);c=R(a+1,max);b=c-a;return{key:'n+'+a+'_'+c,q:a+' + ? = '+fm(c),s:[a,'plus','kolik','se rovná',c],o:nOpts(b)};}
 if(op=='\u2212'){a=R(2,max);b=R(1,a-1);c=a-b;return{key:'n-'+a+'_'+c,q:fm(a)+' \u2212 ? = '+c,s:[a,'minus','kolik','se rovná',c],o:nOpts(b)};}
 a=R(2,9);b=R(2,10+BOOST*2);c=a*b;return{key:'n*'+a+'_'+b,q:a+' \u00d7 ? = '+c,s:[a,'krát','kolik','se rovná',c],o:nOpts(b)};},
@@ -147,18 +147,18 @@ else if(t==1){a=R(2,9);b=R(2,9);c=R(2,9+m);ans=a*b+c;q=a+' \u00d7 '+b+' + '+c;s=
 else if(t==2){b=R(2,9);c=R(2,9);a=R(b*c,b*c+20+m);ans=a-b*c;q=a+' \u2212 '+b+' \u00d7 '+c;s=[a,'minus',b,'krát',c];}
 else if(t==3){a=R(3,9);b=R(3,9);c=R(1,a*b);ans=a*b-c;q=a+' \u00d7 '+b+' \u2212 '+c;s=[a,'krát',b,'minus',c];}
 else{a=R(2,9);b=R(2,9);c=R(2,9);d=R(2,9);ans=a*b+c*d;q=a+' \u00d7 '+b+' + '+c+' \u00d7 '+d;s=[a,'krát',b,'plus',c,'krát',d];}
-return{key:'po'+q,q:q+' = ?',s:['Kolik je'].concat(s),o:nOpts(ans)};},
+return{key:'po'+q,q:q+' = ?',s:[V('kolikje')].concat(s),o:nOpts(ans)};},
 prumer:function(){var cnt=Math.random()<0.5?3:4,m=R(4,20+BOOST*20),nums=[],sum=0,i;for(i=0;i<cnt-1;i++){var x=m+R(-3,3);nums.push(x);sum+=x;}nums.push(m*cnt-sum);return{key:'pm'+nums.join(','),s:['Jaký je průměr čísel'].concat(nums),q:'Jaký je průměr čísel '+nums.join(', ')+'?',o:nOpts(m)};},
 uhly:function(){var T=[['ostrý',[20,35,45,60,75]],['pravý',[90]],['tupý',[105,120,135,150,165]],['přímý',[180]]],t=pick(T),deg=pick(t[1]);return{key:'uh'+deg,s:['Jaký je tento úhel?'],v:uhelSvg(deg),o:shuffle(T).map(function(x){return{h:x[0],ok:x===t};})};},
 souradnice:function(){var x=R(1,5),y=R(1,5),cand=[[x,y],[y,x],[x,y%5+1],[x%5+1,y],[x,Math.max(0,y-1)]],o=[],i;for(i=0;i<cand.length&&o.length<4;i++){var k=cand[i];if(!o.some(function(z){return z[0]==k[0]&&z[1]==k[1];}))o.push(k);}return{key:'so'+x+y,s:['Jaké jsou souřadnice bodu?'],v:mrizSvg(x,y),o:shuffle(o).map(function(k){return{h:'('+k[0]+', '+k[1]+')',ok:k[0]==x&&k[1]==y};})};},
 zlsc:function(){var n=R(4,10+BOOST*2),a=R(1,n-2),b=R(1,n-1-a),s=a+b,c=[[s,n],[s,2*n],[s+1,n],[Math.max(1,s-1),n],[a,n+b]],o=[],i;for(i=0;i<c.length&&o.length<4;i++){if(!o.some(function(z){return z[0]==c[i][0]&&z[1]==c[i][1];}))o.push(c[i]);}return{key:'zs'+a+b+n,s:['Kolik je součet zlomků?'],v:frac(a,n)+`<div class='znak'>+</div>`+frac(b,n),o:shuffle(o).map(function(z){return{h:frac(z[0],z[1]),ok:z[0]==s&&z[1]==n};})};},
-procz:function(){var p=pick([10,20,25,50,75]),base={10:10,20:5,25:4,50:2,75:4}[p],n=R(2,Math.floor((20+BOOST*20)/1))*base;return{key:'pz'+p+n,s:['Kolik je',PROCW[p],n],q:'Kolik je '+p+' % z čísla '+n+'?',o:nOpts(n*p/100)};},
-desn:function(){var A=R(11,99+BOOST*100),op=pick([10,100,0.1]),x=cs(A/10),ans=op==0.1?A/100:A*op/10,o=[ans,ans*10,ans/10,op==100?ans/10:ans*100].filter(function(v,k,arr){return arr.indexOf(v)==k;});var g=0;while(o.length<4&&g++<20)o.push(+(ans+g/10).toFixed(4));return{key:'dn'+A+op,s:['Kolik je',{d:x},op==0.1?'děleno':'krát',op==0.1?10:op],q:x+(op==0.1?' : 10':' \u00d7 '+op)+' = ?',o:shuffle(o.slice(0,4)).map(function(v){return{h:cs(v),ok:v===ans};})};},
-desodc:function(){var A=R(21,99+BOOST*100),B=R(1,A-1),x=cs(A/10),y=cs(B/10),r=A-B;return{key:'do'+A+'_'+B,s:['Kolik je',{d:x},'minus',{d:y}],q:x+' \u2212 '+y+' = ?',o:shuffle([r,r+1,r-1,r+10].filter(function(v){return v>0;})).map(function(v){return{h:cs(v/10),ok:v===r};})};},
+procz:function(){var p=pick([10,20,25,50,75]),base={10:10,20:5,25:4,50:2,75:4}[p],n=R(2,Math.floor((20+BOOST*20)/1))*base;return{key:'pz'+p+n,s:[V('kolikje'),PROCW[p],n],q:'Kolik je '+p+' % z čísla '+n+'?',o:nOpts(n*p/100)};},
+desn:function(){var A=R(11,99+BOOST*100),op=pick([10,100,0.1]),x=cs(A/10),ans=op==0.1?A/100:A*op/10,o=[ans,ans*10,ans/10,op==100?ans/10:ans*100].filter(function(v,k,arr){return arr.indexOf(v)==k;});var g=0;while(o.length<4&&g++<20)o.push(+(ans+g/10).toFixed(4));return{key:'dn'+A+op,s:[V('kolikje'),{d:x},op==0.1?'děleno':'krát',op==0.1?10:op],q:x+(op==0.1?' : 10':' \u00d7 '+op)+' = ?',o:shuffle(o.slice(0,4)).map(function(v){return{h:cs(v),ok:v===ans};})};},
+desodc:function(){var A=R(21,99+BOOST*100),B=R(1,A-1),x=cs(A/10),y=cs(B/10),r=A-B;return{key:'do'+A+'_'+B,s:[V('kolikje'),{d:x},'minus',{d:y}],q:x+' \u2212 '+y+' = ?',o:shuffle([r,r+1,r-1,r+10].filter(function(v){return v>0;})).map(function(v){return{h:cs(v/10),ok:v===r};})};},
 zaokrd:function(){var v=R(101,9999),des=Math.random()<0.5,x=cs(v/100),W=des?'na desetiny.':'na celá čísla.',ans,fmt,cand;if(des){ans=Math.round(v/10);fmt=function(q){return cs(q/10);};cand=[Math.floor(v/10),ans+1,ans-1,Math.round(v/100)*10,ans+2];}else{ans=Math.round(v/100);fmt=function(q){return cs(q);};cand=[Math.floor(v/100),ans+1,ans-1,ans+2,ans+3];}var o=[ans];cand.forEach(function(q){if(o.length<4&&q>0&&o.indexOf(q)<0)o.push(q);});return{key:'zk'+v+des,s:['Zaokrouhli',{d:x},W],q:'Zaokrouhli '+x+' '+W,o:shuffle(o).map(function(q){return{h:fmt(q),ok:q===ans};})};},
-zapC:function(){var a=R(-20,20),b=R(-20,20),plus=Math.random()<0.5,ans=plus?a+b:a-b,bs=b<0?'('+fm(b)+')':fm(b);return{key:'zc'+a+plus+b,s:['Kolik je',a,plus?'plus':'minus',b],q:fm(a)+' '+(plus?'+':'\u2212')+' '+bs+' = ?',o:nOpts(ans,true)};},
+zapC:function(){var a=R(-20,20),b=R(-20,20),plus=Math.random()<0.5,ans=plus?a+b:a-b,bs=b<0?'('+fm(b)+')':fm(b);return{key:'zc'+a+plus+b,s:[V('kolikje'),a,plus?'plus':'minus',b],q:fm(a)+' '+(plus?'+':'\u2212')+' '+bs+' = ?',o:nOpts(ans,true)};},
 nsd:function(nsn){var g=R(2,9),a=g*R(2,6),b=g*R(2,6);if(a==b)b+=g;var gg=gcd(a,b),ll=a*b/gg;return{key:'ns'+a+'_'+b+nsn,s:[nsn?'Jaký je nejmenší společný násobek čísel':'Jaký je největší společný dělitel čísel',a,'a',b],q:(nsn?'Nejmenší společný násobek':'Největší společný dělitel')+' čísel '+a+' a '+b+'?',o:nOpts(nsn?ll:gg)};},
-mocn:function(){var b=R(2,9),e=(b<=5&&Math.random()<0.4)?3:2;return{key:'mc'+b+e,s:['Kolik je',b,e==2?'na druhou':'na třetí'],q:b+(e==2?'\u00b2':'\u00b3')+' = ?',o:nOpts(Math.pow(b,e))};},
+mocn:function(){var b=R(2,9),e=(b<=5&&Math.random()<0.4)?3:2;return{key:'mc'+b+e,s:[V('kolikje'),b,e==2?'na druhou':'na třetí'],q:b+(e==2?'\u00b2':'\u00b3')+' = ?',o:nOpts(Math.pow(b,e))};},
 rovn:function(d){var x=R(1,12),a=R(2,9),b=R(1,20),t=d>=1?pick([0,1,2,3]):pick([0,1,2]),q,s,c;
 if(t==0){c=x+b;q='x + '+b+' = '+c;s=['iks','plus',b,'se rovná',c];}else if(t==1){c=x-b;if(c<0){c=x;x=c+b;}q='x \u2212 '+b+' = '+c;s=['iks','minus',b,'se rovná',c];}else if(t==2){c=a*x;q=a+' \u00d7 x = '+c;s=[a,'krát','iks','se rovná',c];}else{c=a*x+b;q=a+' \u00d7 x + '+b+' = '+c;s=[a,'krát','iks','plus',b,'se rovná',c];}
 return{key:'rv'+q,s:s,q:q+'  x = ?',o:nOpts(x)};},
@@ -313,15 +313,16 @@ function vyber(k){if(L.zam)return;L.zam=true;var t=L.t,ok=t.o[k].ok,b=A.querySel
 b[k].className+=ok?' dobre':' spatne';if(!ok){t.o.forEach(function(o,j){if(o.ok)b[j].className+=' dobre';});}
 var p=document.getElementById('pata');p.className='pata '+(ok?'ok':'bad');L.q.shift();
 if(ok){L.hot++;ton(660,0.12);ton(880,0.2,0.12);konfety(30);var c=pick(CHVALA);p.innerHTML=`${medved('j','mala')}<span class='txt'>${c}</span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([c]);}
-else{L.mist++;L.q.push(t);ton(220,0.3,0,'triangle');var tip=(t.u>=0&&VSE[t.u])?VSE[t.u].uc[2]:'';p.innerHTML=`${medved('s','mala')}<span class='txt'>Nevadí, zkusíme to ještě<small class='tip'>💡 ${tip}</small></span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj(['Nevadí, zkusíme to ještě']);}}
+else{L.mist++;L.q.push(t);ton(220,0.3,0,'triangle');var nv=V('nevadi'),tip=(t.u>=0&&VSE[t.u])?VSE[t.u].uc[2]:'';p.innerHTML=`${medved('s','mala')}<span class='txt'>${nv}<small class='tip'>💡 ${tip}</small></span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([nv]);}}
 function dal(){if(L.q.length==0)vysl();else lekce();}
 function vysl(){var pass=L.mist<=2,nova=false;
 if(pass)zapisSerii();
 var bon=false;if(pass&&L.vyz&&save.vd!=dnes()){save.vd=dnes();save.bonus=(save.bonus||0)+3;uloz();bon=true;}
 if(!L.mix){var u=VSE[L.i];if(pass&&hv(u.id)<L.d+1){save.s[u.id]=L.d+1;uloz();nova=true;}}
 var st=L.mist==0?3:L.mist==1?2:pass?1:0;
-A.innerHTML=`<div class='stred'>${medved(pass?'j':'s','obr')}<div class='titul'>${pass?'Hotovo!':'Skoro!'}</div><div class='hvezdy'>${[0,1,2].map(function(k){return `<span class='hz${k<st?' on':''}' style='animation-delay:${0.3+k*0.35}s'>⭐</span>`;}).join('')}</div>${nova?`<div>Nová úroveň: ${L.d+1} z 5</div>`:''}${bon?`<div>🎁 Bonus +3 ⭐</div>`:''}<button class='dal' data-a='domu'>Pokračuj</button></div>`;
-ton(523,0.15);ton(659,0.15,0.15);ton(784,0.3,0.3);hraj([pass?'Hotovo!':'Skoro!']);if(pass)konfety(160);}
+var ttl=V(pass?'hotovo':'skoro');
+A.innerHTML=`<div class='stred'>${medved(pass?'j':'s','obr')}<div class='titul'>${ttl}</div><div class='hvezdy'>${[0,1,2].map(function(k){return `<span class='hz${k<st?' on':''}' style='animation-delay:${0.3+k*0.35}s'>⭐</span>`;}).join('')}</div>${nova?`<div>Nová úroveň: ${L.d+1} z 5</div>`:''}${bon?`<div>🎁 Bonus +3 ⭐</div>`:''}<button class='dal' data-a='domu'>Pokračuj</button></div>`;
+ton(523,0.15);ton(659,0.15,0.15);ton(784,0.3,0.3);hraj([ttl]);if(pass)konfety(160);}
 function ov(h){var e=document.getElementById('ov');if(e)e.remove();A.insertAdjacentHTML('beforeend',`<div class='ov' id='ov'><div class='okno'>${h}</div></div>`);}
 function zavriOv(){var e=document.getElementById('ov');if(e){e.remove();return true;}return false;}
 function rodic(){var a=R(3,9),b=R(6,9),o=numOpts(a*b,10,90,4);GB=o;
