@@ -1,0 +1,12 @@
+MATEMATIKANEK pro Fedoru
+
+1) Rozbal zip (starou slozku smaz nebo prepis).
+2) V terminalu v rozbalene slozce spust:   bash START.sh
+
+Skript: nainstaluje vse pres dnf, prihlasi te na GitHub, pouzije tuto slozku jako projekt,
+stahne hlas, namluvi vsechny zvuky (je jich asi 700, prvni beh trva dlouho), vytvori klic,
+nastavi GitHub Secrets a nahraje vse. APK pak sestavi GitHub (1-3 minuty):
+https://github.com/krovak1/matematikanek/releases
+
+Kdyz se neco preruší, spust skript znovu - hotove veci preskoci.
+Slozku ~/matematikanek-klic si zalohuj.

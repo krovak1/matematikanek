@@ -2,26 +2,23 @@
 
 Android aplikace (mobil i tablet) pro děti: matematika jako hra, česky. Bez reklam, plateb a internetu. Android 7+.
 
-- Kurzy pro **1. až 5. třídu** podle očekávaných výstupů RVP ZV (počty do 20, 100, 1000 a milionu, násobilka, dělení se zbytkem, zlomky, desetinná čísla, procenta, obvod a obsah, objem, grafy, slovní úlohy a další). Každá třída má vlastní svět a pozadí.
-- Každý okruh má **Učebnici** (krátké vysvětlení s maskotem) a cvičení: 10 příkladů, 3 úrovně obtížnosti. Chyba se vrátí na konec lekce.
-- **Dabing** stejným hlasem jako Tiskánek (viz níže). Dokud nejsou nahrané zvuky, čte aplikace hlasem systému.
+## Obsah
+- **6 ročníků (1.–6. třída), 98 okruhů**, každý s **5 úrovněmi** (až 490 lekcí po 10 příkladech). Úrovně 4 a 5 mají větší čísla a těžší varianty. Příklady se generují náhodně, takže se neopakují.
+- Okruhy podle RVP ZV: počty do 20, 100, 1000 a milionu, násobilka a dělení, písemné počítání, zlomky, desetinná čísla, procenta, obvod, obsah a objem, úhly, souřadnice, průměr, pořadí operací, rovnice, mocniny, NSD a NSN, přímá úměra, logika, kalendář, peníze, čas a slovní úlohy.
+- Každý okruh má **učebnici** o čtyřech stránkách (pravidlo, ukázka s řešením, postup, tip), která se čte nahlas. Při chybě se ukáže nápověda.
+- **Denní výzva 🎁** (bonus hvězdy jednou denně), **Mix 🎲**, **série dní 🔥**, **album nálepek 🏆**, rejstřík učebnic 📚.
+- **Dabing** stejným hlasem jako Tiskánek. Dokud nejsou nahrané zvuky, čte aplikace hlasem systému.
 - Postup se ukládá jen v telefonu. Nastavení je za rodičovským zámkem.
 
-## Dabing
-Všechny pevné věty, čísla 0–99, stovky a tisíce se namluví dopředu do `app/assets/zvuk`. Dlouhé věty ze slovních úloh se skládají z kousků (jméno, číslo, tvar předmětu). Čísla od 10 000 čte hlas systému.
-
+## Dabing a sestavení
 ```
-pip install sherpa-onnx piper-tts praat-parselmouth librosa
-./nastroje/namluv.sh SLOZKA_SUPERTONIC piper_cs_CZ-jirka.onnx
+bash START.sh
 ```
-Skript stáhne `namluv.py` z repozitáře Tiskánek (stejný hlas), namluví jen chybějící zvuky a zapíše `app/assets/js/zvuky.js`. Pak změny pushněte.
+Skript nainstaluje potřebné balíčky (Fedora, `dnf`), stáhne hlasy, namluví zvuky, vytvoří podpisový klíč, nahraje změny na GitHub a APK sestaví GitHub Actions.
 
 ## Úpravy
 | Co | Kde |
 |---|---|
-| třídy, okruhy, texty učebnice | `app/assets/js/data.js` |
+| ročníky, okruhy, texty učebnice | `app/assets/js/data.js` |
 | generátory příkladů | `app/assets/js/app.js` (objekty `G` a `GEN`) |
 | vzhled | `app/assets/styl.css` |
-
-## Sestavení
-Nová verze: zvyšte `VERSION` a pushněte do `main`. APK sestaví GitHub Actions a přidá do Releases. Lokálně na Ubuntu: `./sestav-apk.sh`. Podpisový klíč: Secrets `MATEMATIKANEK_KLIC` (base64) a `MATEMATIKANEK_HESLO`.
