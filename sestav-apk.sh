@@ -10,7 +10,7 @@ rm -rf tmp; mkdir -p tmp/tridy vystup
 javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath $JAR -d tmp/tridy $(find app/java -name '*.java') 2>&1 | grep -v -E 'warning|Picked up|JAVA_TOOL' || true
 test -f tmp/tridy/cz/krovak/matematikanek/MainActivity.class
 dalvik-exchange --dex --output=tmp/classes.dex tmp/tridy
-aapt package -f -M app/AndroidManifest.xml -S app/res -A app/assets -I $JAR --min-sdk-version 24 --target-sdk-version 34 --version-code $KOD --version-name $V -F tmp/a.apk
+aapt package -f -M app/AndroidManifest.xml -S app/res -A app/assets -I $JAR --min-sdk-version 24 --target-sdk-version 34 --version-code $KOD --version-name $V -0 mp3 -F tmp/a.apk
 (cd tmp && aapt add a.apk classes.dex >/dev/null)
 zipalign -f 4 tmp/a.apk tmp/b.apk
 apksigner sign --ks klic/matematikanek.jks --ks-pass file:klic/heslo.txt --out vystup/Matematikanek-$V.apk tmp/b.apk
