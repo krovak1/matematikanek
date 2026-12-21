@@ -97,3 +97,31 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 body.t6{background:linear-gradient(#0b1f3a 0%,#124e66 50%,#2a9d8f 100%)}
 .hv{font-size:13px;letter-spacing:0}.osa{width:clamp(240px,60vmin,380px)}.uhel{width:clamp(150px,36vmin,230px)}.souradnice{width:clamp(180px,42vmin,280px)}
 .vyz{align-self:center;margin:12px 0 0;background:linear-gradient(#ffd54a,#ffb300);border-radius:20px;padding:10px 22px;font-size:20px;font-weight:900;box-shadow:0 5px 0 #c98400}.vyz.hot{background:#d7ffb8;box-shadow:0 5px 0 #58cc02}
+
+#app>.stred,#app>.mapa,#app>.telo{animation:vstup .4s ease-out}
+@keyframes vstup{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.mozn .mz{animation:popin .45s backwards}
+.mozn .mz:nth-child(2){animation-delay:.08s}.mozn .mz:nth-child(3){animation-delay:.16s}.mozn .mz:nth-child(4){animation-delay:.24s}
+.mozn .mz.dobre{animation:radost .6s;box-shadow:0 0 0 6px #b6f27a99,0 6px 0 #58cc02}
+.mozn .mz.spatne{animation:tras .35s}
+@keyframes popin{from{opacity:0;transform:scale(.6) translateY(20px)}}
+@keyframes radost{40%{transform:scale(1.12) rotate(-2deg)}}
+.skup .o{animation:vyskoc .5s backwards,kyv 3.4s ease-in-out .6s infinite}
+.skup .o:nth-child(1){animation-delay:0.05s,0.65s}.skup .o:nth-child(2){animation-delay:0.10s,0.70s}.skup .o:nth-child(3){animation-delay:0.15s,0.75s}.skup .o:nth-child(4){animation-delay:0.20s,0.80s}.skup .o:nth-child(5){animation-delay:0.25s,0.85s}.skup .o:nth-child(6){animation-delay:0.30s,0.90s}.skup .o:nth-child(7){animation-delay:0.35s,0.95s}.skup .o:nth-child(8){animation-delay:0.40s,1.00s}.skup .o:nth-child(9){animation-delay:0.45s,1.05s}.skup .o:nth-child(10){animation-delay:0.50s,1.10s}.skup .o:nth-child(11){animation-delay:0.55s,1.15s}.skup .o:nth-child(12){animation-delay:0.60s,1.20s}.skup .o:nth-child(13){animation-delay:0.65s,1.25s}.skup .o:nth-child(14){animation-delay:0.70s,1.30s}.skup .o:nth-child(15){animation-delay:0.75s,1.35s}.skup .o:nth-child(16){animation-delay:0.80s,1.40s}.skup .o:nth-child(17){animation-delay:0.85s,1.45s}.skup .o:nth-child(18){animation-delay:0.90s,1.50s}.skup .o:nth-child(19){animation-delay:0.95s,1.55s}.skup .o:nth-child(20){animation-delay:1.00s,1.60s}
+@keyframes kyv{50%{transform:translateY(-5px) rotate(3deg)}}
+.bubl{animation:bublin .45s}
+@keyframes bublin{from{opacity:0;transform:translateX(-24px)}}
+.pruh div{overflow:hidden}.pruh div::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff8 50%,transparent 70%);animation:lesk 1.8s linear infinite}
+@keyframes lesk{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.uzel .kruh:not(.zam):not(.ted){animation:plav 4s ease-in-out infinite}.uzel:nth-child(2n) .kruh{animation-delay:-1.3s}.uzel:nth-child(3n) .kruh{animation-delay:-2.4s}
+@keyframes plav{50%{transform:translateY(-6px)}}
+.kruh.ted::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:5px solid #fff;animation:vlna 1.6s ease-out infinite;pointer-events:none}
+@keyframes vlna{from{transform:scale(.85);opacity:1}to{transform:scale(1.4);opacity:0}}
+.dal,.vyz:not(.hot){position:relative;overflow:hidden}
+.dal::after,.vyz:not(.hot)::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-120%);animation:lesk2 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes lesk2{60%,100%{transform:translateX(120%)}}
+.hz.on{filter:drop-shadow(0 0 10px #ffd400)}
+.titul{animation:vstup .5s ease-out}
+#ozdoby span{position:fixed;bottom:-60px;opacity:.5;pointer-events:none;z-index:0;animation:vzhuru linear infinite}
+@keyframes vzhuru{to{transform:translateY(-115vh) translateX(var(--dx)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}

@@ -24,7 +24,7 @@ else if(typeof t=='object'){var p=t.d.split(',');r=r.concat(ex([+p[0]]));if(p[1]
 else r.push(t);});return r;}
 /* ---------- konfety ---------- */
 var KC=document.getElementById('konf'),kx=KC.getContext('2d'),part=[],krun=false;
-function konfety(n){KC.width=innerWidth;KC.height=innerHeight;var col=['#ff4b4b','#ffc800','#58cc02','#1cb0f6','#ce82ff','#ff9600'];for(var i=0;i<n;i++)part.push({x:innerWidth/2,y:innerHeight*0.6,vx:(Math.random()-0.5)*18,vy:-8-Math.random()*13,s:6+Math.random()*9,c:col[i%6],r:Math.random()*6,vr:(Math.random()-0.5)*0.4,l:90+Math.random()*40});if(!krun){krun=true;kr();}}
+function konfety(n,ox,oy){KC.width=innerWidth;KC.height=innerHeight;var col=['#ff4b4b','#ffc800','#58cc02','#1cb0f6','#ce82ff','#ff9600'];for(var i=0;i<n;i++)part.push({x:ox||innerWidth/2,y:oy||innerHeight*0.6,vx:(Math.random()-0.5)*18,vy:-8-Math.random()*13,s:6+Math.random()*9,c:col[i%6],r:Math.random()*6,vr:(Math.random()-0.5)*0.4,l:90+Math.random()*40});if(!krun){krun=true;kr();}}
 function kr(){kx.clearRect(0,0,KC.width,KC.height);part=part.filter(function(p){return p.l>0;});part.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.45;p.r+=p.vr;p.l--;kx.save();kx.translate(p.x,p.y);kx.rotate(p.r);kx.fillStyle=p.c;kx.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.6);kx.restore();});if(part.length)requestAnimationFrame(kr);else krun=false;}
 /* ---------- maskot ---------- */
 function medved(st,cls){var usta=st=='s'?`<path d='M43 76 Q50 70 57 76' stroke='#5b3a1e' stroke-width='3' fill='none' stroke-linecap='round'/>`:st=='j'?`<path d='M40 69 Q50 87 60 69 Z' fill='#7a2b2b' stroke='#5b3a1e' stroke-width='2.5' stroke-linejoin='round'/><ellipse cx='50' cy='77' rx='5' ry='3' fill='#ff7a8a'/>`:`<path d='M42 70 Q50 79 58 70' stroke='#5b3a1e' stroke-width='3' fill='none' stroke-linecap='round'/>`;
@@ -270,7 +270,9 @@ f10:function(d){return G.slovni(5,d);}
 };
 /* ---------- obrazovky ---------- */
 var L=null,GB=null;
-function tema(){document.body.className='t'+(save.tr||1);}
+var OZD={1:['🦋','🌼','🐝','🌸'],2:['🍃','🍄','🐞','🌿'],3:['🎈','🪁','⭐','🧸'],4:['🫧','✨','🔮','🦄'],5:['✨','⭐','🌟','☄️'],6:['🌟','🪐','✨','🚀']},ozdT=0;
+function ozdoby(){var tr=save.tr||1;if(!document.createElement||ozdT==tr)return;ozdT=tr;var el=document.getElementById('ozdoby');if(!el){el=document.createElement('div');el.id='ozdoby';document.body.appendChild(el);}var h='',e=OZD[tr],i;for(i=0;i<12;i++)h+=`<span style='left:${R(2,96)}%;font-size:${R(22,40)}px;animation-duration:${R(14,30)}s;animation-delay:-${R(0,28)}s;--dx:${R(-60,60)}px;--r:${R(-40,40)}deg'>${pick(e)}</span>`;el.innerHTML=h;}
+function tema(){document.body.className='t'+(save.tr||1);ozdoby();}
 function domu(){L=null;tema();if(!save.tr){return vyberTridy();}
 var T=TRIDY[save.tr-1],tot=0;VSE.forEach(function(u){tot+=hv(u.id);});tot+=save.bonus||0;
 var jednotky=VSE.filter(function(u){return u.tr==save.tr;}),ted=-1;for(var j=0;j<jednotky.length;j++){if((j==0||hv(jednotky[j-1].id)>=1)&&hv(jednotky[j].id)<5){ted=j;break;}}
@@ -312,7 +314,7 @@ rec(false);}
 function vyber(k){if(L.zam)return;L.zam=true;var t=L.t,ok=t.o[k].ok,b=A.querySelectorAll('.mz');
 b[k].className+=ok?' dobre':' spatne';if(!ok){t.o.forEach(function(o,j){if(o.ok)b[j].className+=' dobre';});}
 var p=document.getElementById('pata');p.className='pata '+(ok?'ok':'bad');L.q.shift();
-if(ok){L.hot++;ton(660,0.12);ton(880,0.2,0.12);konfety(30);var c=pick(CHVALA);p.innerHTML=`${medved('j','mala')}<span class='txt'>${c}</span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([c]);}
+if(ok){L.hot++;ton(660,0.12);ton(880,0.2,0.12);var rc=b[k].getBoundingClientRect?b[k].getBoundingClientRect():null;konfety(30,rc?rc.left+rc.width/2:0,rc?rc.top+rc.height/2:0);var c=pick(CHVALA);p.innerHTML=`${medved('j','mala')}<span class='txt'>${c}</span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([c]);}
 else{L.mist++;L.q.push(t);ton(220,0.3,0,'triangle');var nv=V('nevadi'),tip=(t.u>=0&&VSE[t.u])?VSE[t.u].uc[2]:'';p.innerHTML=`${medved('s','mala')}<span class='txt'>${nv}<small class='tip'>💡 ${tip}</small></span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([nv]);}}
 function dal(){if(L.q.length==0)vysl();else lekce();}
 function vysl(){var pass=L.mist<=2,nova=false;
