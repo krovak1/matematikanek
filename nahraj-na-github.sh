@@ -40,11 +40,11 @@ git config user.email >/dev/null 2>&1 || git config user.email "marek@localhost"
 git add -A
 if git diff --cached --quiet; then
   echo "Neni co nahravat."
+  gh workflow run apk.yml --repo $GH_REPO --ref main || true
 else
   git commit -q -m "Matematikanek $(tr -d '[:space:]' < VERSION)"
   git push -u origin main
 fi
-gh workflow run apk.yml --repo $GH_REPO --ref main || true
 
 echo
 echo "HOTOVO. GitHub ted sestavi aplikaci (1-3 minuty). Stahni ji tady:"

@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: apk
+  cancel-in-progress: false
 jobs:
   sestav:
     runs-on: ubuntu-24.04
@@ -28,5 +31,9 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           V=$(tr -d '[:space:]' < VERSION)
-          gh release view v$V >/dev/null 2>&1 || gh release create v$V --target $GITHUB_SHA --title Matematikanek-$V --notes 'Stahnete APK do mobilu nebo tabletu a otevrete ho.'
+          if gh release view v$V >/dev/null 2>&1; then
+            echo "Vydani v$V uz existuje (nelze mu pridat soubory). Zvys cislo ve VERSION a nahraj znovu."; exit 1
+          fi
+          gh release create v$V --draft --target $GITHUB_SHA --title Matematikanek-$V --notes 'Stahnete APK do mobilu nebo tabletu a otevrete ho.'
           gh release upload v$V vystup/Matematikanek-$V.apk --clobber
+          gh release edit v$V --draft=false
