@@ -95,7 +95,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .alnal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.nal{display:inline-flex;flex-direction:column;align-items:center;font-size:34px;opacity:.25;filter:grayscale(1)}.nal.on{opacity:1;filter:none}.nal small{font-size:11px}
 .tip{display:block;font-size:16px;font-weight:700;margin-top:4px;color:#7a4b00}
 body.t6{background:linear-gradient(#0b1f3a 0%,#124e66 50%,#2a9d8f 100%)}
-.hv{font-size:13px;letter-spacing:0}.osa{width:clamp(240px,60vmin,380px)}.uhel{width:clamp(150px,36vmin,230px)}.souradnice{width:clamp(180px,42vmin,280px)}
+.hv{font-size:30px;letter-spacing:0;line-height:1.1}.osa{width:clamp(240px,60vmin,380px)}.uhel{width:clamp(150px,36vmin,230px)}.souradnice{width:clamp(180px,42vmin,280px)}
 .vyz{align-self:center;margin:12px 0 0;background:linear-gradient(#ffd54a,#ffb300);border-radius:20px;padding:10px 22px;font-size:20px;font-weight:900;box-shadow:0 5px 0 #c98400}.vyz.hot{background:#d7ffb8;box-shadow:0 5px 0 #58cc02}
 
 #app>.stred,#app>.mapa,#app>.telo{animation:vstup .4s ease-out}
@@ -125,3 +125,14 @@ body.t6{background:linear-gradient(#0b1f3a 0%,#124e66 50%,#2a9d8f 100%)}
 #ozdoby span{position:fixed;bottom:-60px;opacity:.5;pointer-events:none;z-index:0;animation:vzhuru linear infinite}
 @keyframes vzhuru{to{transform:translateY(-115vh) translateX(var(--dx)) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+.uzel{margin:8px 0}
+.ring{position:absolute;left:-12px;top:-12px;width:124px;height:124px;pointer-events:none;overflow:visible}
+.ring path{fill:none;stroke:#2b3a5533;stroke-width:9;stroke-linecap:round}
+.ring path.on{stroke:#ffc800;filter:drop-shadow(0 0 3px #fffc);animation:ringpop .5s backwards}
+.ring path:nth-child(2){animation-delay:.1s}.ring path:nth-child(3){animation-delay:.2s}.ring path:nth-child(4){animation-delay:.3s}.ring path:nth-child(5){animation-delay:.4s}
+.zlato .ring path.on{stroke:#ffd700;filter:drop-shadow(0 0 7px #ff9600)}
+@keyframes ringpop{from{opacity:0;stroke-width:2}}
+
+#app>.hlava,#app>.tabs,#app>.vyz,#app>.mapa{flex:none}
+.vyz{min-height:58px;line-height:1.2;white-space:nowrap;padding:12px 26px}
