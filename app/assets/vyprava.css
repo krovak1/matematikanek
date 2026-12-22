@@ -176,3 +176,30 @@ h1{font-size:clamp(21px,5.6vw,32px);line-height:1.16;letter-spacing:-.7px;margin
   .mozn .mz{min-height:56px}
   .pata:not(:empty){padding:8px;min-height:72px}
 }
+.t5 .banner>div,.senior .banner>div{background:#1e254ada;border-radius:20px;padding:12px 15px}
+.t5 .brand span,.senior .brand span{color:#ffca76}
+.t4 .banner>div{padding:10px 12px;border-radius:20px;background:#fff9eddd}
+.t5 .road path{stroke:#8887ca}
+.t5 .road path+path{stroke:#fffde8}
+.streak{flex:none;color:#96350f;font-size:14px}
+.senior .banner .meter,.t5 .banner .meter{background:#ffffff55}
+.senior .stat .meter{background:#bbd7df}
+.atlas .place{font-size:clamp(16px,4.5vw,19px)}
+.nal{width:63px;height:63px;justify-content:center;border-radius:18px;background:#fff}
+.nal.on{box-shadow:0 3px #cbdde4}
+.nal small{font-size:9px}
+.album>[data-a=domu]{position:sticky;bottom:14px;background:#144677;color:white;box-shadow:0 4px #0e345d}
+.journey .mapa>.tl{margin-top:20px}
+@media(max-height:640px) and (orientation:portrait){
+  .welcome{padding:10px 14px 18px}
+  .hello{margin:0 0 -12px}
+  .mainBear{width:100px}
+  .grades button{height:61px}
+  .grades.mozn{gap:12px}
+  .paper h1{margin-bottom:13px}
+  .brand{font-size:31px}
+  .telo{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

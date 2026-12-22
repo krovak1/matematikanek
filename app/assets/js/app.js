@@ -30,7 +30,7 @@ else if(typeof t=='object'){var p=t.d.split(',');r=r.concat(ex([+p[0]]));if(p[1]
 else r.push(t);});return r;}
 /* ---------- konfety ---------- */
 var KC=document.getElementById('konf'),kx=KC.getContext('2d'),part=[],krun=false;
-function konfety(n,ox,oy){KC.width=innerWidth;KC.height=innerHeight;var col=['#ff4b4b','#ffc800','#58cc02','#1cb0f6','#ce82ff','#ff9600'];for(var i=0;i<n;i++)part.push({x:ox||innerWidth/2,y:oy||innerHeight*0.6,vx:(Math.random()-0.5)*18,vy:-8-Math.random()*13,s:6+Math.random()*9,c:col[i%6],r:Math.random()*6,vr:(Math.random()-0.5)*0.4,l:90+Math.random()*40});if(!krun){krun=true;kr();}}
+function konfety(n,ox,oy){if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;KC.width=innerWidth;KC.height=innerHeight;var col=['#ff4b4b','#ffc800','#58cc02','#1cb0f6','#ce82ff','#ff9600'];for(var i=0;i<n;i++)part.push({x:ox||innerWidth/2,y:oy||innerHeight*0.6,vx:(Math.random()-0.5)*18,vy:-8-Math.random()*13,s:6+Math.random()*9,c:col[i%6],r:Math.random()*6,vr:(Math.random()-0.5)*0.4,l:90+Math.random()*40});if(!krun){krun=true;kr();}}
 function kr(){kx.clearRect(0,0,KC.width,KC.height);part=part.filter(function(p){return p.l>0;});part.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.45;p.r+=p.vr;p.l--;kx.save();kx.translate(p.x,p.y);kx.rotate(p.r);kx.fillStyle=p.c;kx.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.6);kx.restore();});if(part.length)requestAnimationFrame(kr);else krun=false;}
 /* ---------- maskot ---------- */
 var medved=Krajina.bear;
@@ -312,11 +312,14 @@ function domu(){
   var n=save.tr,T=TRIDY[n-1],items=VSE.filter(function(u){return u.tr===n;});
   var stars=VSE.reduce(function(total,u){return total+hv(u.id);},save.bonus||0);
   var count=items.filter(function(u){return hv(u.id)>0;}).length;
-  var current=Math.min(count,items.length-1),today=save.vd===dnes();
-  var title=T.tema.replace(/^\S+ /,function(first){return n<=6?'':first;});
+  var current=items.findIndex(function(u,i){return !hv(u.id)&&(!i||hv(items[i-1].id));});
+  if(current<0)current=items.findIndex(function(u){return hv(u.id)<5;});
+  var today=save.vd===dnes();
+  var title=n<=6?T.tema.replace(/^\S+ /,''):T.tema;
   var h=`<section class="atlas"><header class="top">
     <button class="grade" data-a="grades">${T.t}${icon('down')}</button>
     <div class="child">${esc(profiles.items[profiles.active].name)}</div>
+    ${serie()?'<span class="streak" aria-label="Počet dní v řadě">🔥 '+serie()+'</span>':''}
     <div class="points">${icon('star')}${stars}</div>
     </header><div class="journey">
     <div class="banner">${n<=5?medved('v','guide'):''}<div><h1>${title}</h1>
@@ -341,14 +344,14 @@ function domu(){
   });
   A.innerHTML=h+'</nav></section>';A.scrollTop=0;
 }
-function vyberTridy(){
+function vyberTridy(){stopAudio();
   var grades=[1,2,3,4,5,6,7,8,9];
   A.innerHTML=`<section class="welcome">
     <div class="brand">Matematik<span>ánek</span></div>
     <div class="hello"><span>+</span>${medved('v','mainBear')}<span>÷</span></div>
     <div class="paper"><h1>Do jaké třídy chodíš?</h1>
-    <div class="grades mozn">${grades.map(function(grade,i){
-      return `<button class="g${i+1}" data-a="tr" data-k="${i+1}" aria-label="${i+1}. třída"><b>${i+1}.</b><small>třída</small></button>`;
+    <div class="grades mozn">${grades.map(function(grade){
+      return `<button class="g${grade}" data-a="tr" data-k="${grade}" aria-label="${grade}. třída"><b>${grade}.</b><small>třída</small></button>`;
     }).join('')}</div></div>
     ${save.tr?'<button class="tl" data-a="domu">Zpět</button>':''}</section>`;
   A.scrollTop=0;hraj(['Do jaké třídy chodíš?']);
@@ -366,7 +369,7 @@ A.innerHTML=`<div class='stred'>${medved('v','vel')}<div class='titul'>${u.i} ${
 hraj(pg.ex?exSay(TB.ex):[pg.t]);}
 function tbSay(){var pg=strany(TB.i)[TB.p];hraj(pg.ex?exSay(TB.ex):[pg.t],true);}
 function kniha(){var h=`<div class='stred album'><div class='titul'>📚 Učebnice · ${TRIDY[save.tr-1].t}</div>`;VSE.forEach(function(u,gi){if(u.tr==save.tr)h+=`<button class='tl kn' data-a='uceb' data-k='${gi}'>${u.i} ${u.n}</button>`;});A.innerHTML=h+`<button class='tl' data-a='domu'>Zpět</button></div>`;}
-function album(){var h=`<div class='stred album'><div class='titul'>Moje odměny</div>`;TRIDY.forEach(function(t){var n=0;t.u.forEach(function(u){n+=hv(u[0]);});var done=t.u.filter(function(u){return hv(u[0])>0;}).length;
+function album(){stopAudio();var h=`<div class='stred album'><div class='titul'>Moje odměny</div>`;TRIDY.forEach(function(t){var n=0;t.u.forEach(function(u){n+=hv(u[0]);});var done=t.u.filter(function(u){return hv(u[0])>0;}).length;
 h+=`<div class='alrad'>${done===t.u.length?`<div class="diploma">${icon('trophy')}<strong>Diplom za ${t.n}. třídu</strong>${esc(profiles.items[profiles.active].name)}</div>`:''}<div class='altit'>${t.t} · ${done}/${t.u.length} ${n==t.u.length*5?'🥇':done==t.u.length?'🥈':done>=t.u.length/2?'🥉':''}</div><div class='alnal'>${t.u.map(function(u){var s=hv(u[0]);return `<span class='nal${s?' on':''}'>${u[2]}<small>${'⭐'.repeat(s)}</small></span>`;}).join('')}</div></div>`;});A.innerHTML=h+`<button class='tl' data-a='domu'>Zpět</button></div>`;}
 function dnes(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function vcera(){var d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -403,7 +406,7 @@ function ov(h){var e=document.getElementById('ov');if(e)e.remove();A.insertAdjac
 function zavriOv(){var e=document.getElementById('ov');if(e){e.remove();return true;}return false;}
 function rodic(){if(profiles.pin){var p=prompt('Rodičovský PIN');if(p===profiles.pin)nastaveni();return;}var a=R(3,9),b=R(6,9),o=numOpts(a*b,10,90,4);GB=o;
 A.innerHTML=`<div class='stred'><div>Pro rodiče: kolik je ${a} × ${b}?</div><div class='mozn'>${o.map(function(x,k){return `<button class='mz c${k%4}' data-a='brana' data-k='${k}'>${x.h}</button>`;}).join('')}</div><button class='tl' data-a='domu'>Zpět</button></div>`;}
-function nastaveni(){A.innerHTML=`<div class='stred settings'><div class='titul'>Pro rodiče</div><button class='tl' data-a='snd'>Zvuky: ${save.snd?'zapnuto':'vypnuto'}</button><button class='tl' data-a='say'>Čtení nahlas: ${save.say?'zapnuto':'vypnuto'}</button><button class='tl' data-a='profily'>Dětské profily</button><button class='tl' data-a='pin'>Nastavit PIN</button><button class='tl' data-a='backup'>Zálohovat všechny profily</button><button class='tl' data-a='restore'>Obnovit zálohu</button><button class='tl' data-a='stats'>Výsledky dítěte</button><button class='tl' data-a='reset'>Smazat postup</button><div style='font-size:18px'>Aplikace nemá reklamy, nákupy ani přístup k internetu.</div><button class='tl' data-a='domu'>Hotovo</button></div>`;}
+function nastaveni(){stopAudio();A.innerHTML=`<div class='stred settings'><div class='titul'>Pro rodiče</div><button class='tl' data-a='snd'>Zvuky: ${save.snd?'zapnuto':'vypnuto'}</button><button class='tl' data-a='say'>Čtení nahlas: ${save.say?'zapnuto':'vypnuto'}</button><button class='tl' data-a='profily'>Dětské profily</button><button class='tl' data-a='pin'>Nastavit PIN</button><button class='tl' data-a='backup'>Zálohovat všechny profily</button><button class='tl' data-a='restore'>Obnovit zálohu</button><button class='tl' data-a='stats'>Výsledky dítěte</button><button class='tl' data-a='reset'>Smazat postup</button><div style='font-size:18px'>Aplikace nemá reklamy, nákupy ani přístup k internetu.</div><button class='tl' data-a='domu'>Hotovo</button></div>`;}
 A.addEventListener('click',function(e){
 var o=e.target.closest('.o');
 if(o&&L&&L.t&&L.t.tap&&!L.zam&&!o.getAttribute('data-n')){L.p++;o.setAttribute('data-n',L.p);o.insertAdjacentHTML('beforeend','<b>'+L.p+'</b>');ton(500+L.p*30,0.1);hraj(ex([L.p]));return;}
