@@ -7,7 +7,7 @@ permissions:
   contents: write
 concurrency:
   group: apk-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.ref == 'refs/heads/developer' }}
 jobs:
   sestav:
     runs-on: ubuntu-24.04
@@ -19,13 +19,19 @@ jobs:
           node --check app/assets/js/data.js
           node tests/generators.cjs
           node tests/profiles.cjs
-      - name: Czech offline recordings
+      - name: Prepare Czech speech tools
+        timeout-minutes: 4
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update -qq
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 install -y --no-install-recommends espeak-ng
           python3 -m venv "$RUNNER_TEMP/voice"
-          "$RUNNER_TEMP/voice/bin/pip" install edge-tts==7.2.7
-          "$RUNNER_TEMP/voice/bin/python" nastroje/dabing-beta.py
+          "$RUNNER_TEMP/voice/bin/pip" install edge-tts==7.2.7 imageio-ffmpeg==0.6.0
+          ln -s "$("$RUNNER_TEMP/voice/bin/python" -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" "$RUNNER_TEMP/voice/bin/ffmpeg"
+      - name: Czech offline recordings
+        timeout-minutes: 6
+        run: |
+          export PATH="$RUNNER_TEMP/voice/bin:$PATH"
+          python -u nastroje/dabing-beta.py
       - name: Podpisovy klic
         id: klic
         env:

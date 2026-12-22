@@ -22,9 +22,9 @@ limit = asyncio.Semaphore(3)
 
 
 def encode(src, dst):
-    subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-y', '-i', src,
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-y', '-i', src,
                     '-af', 'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.06,areverse,loudnorm=I=-19:TP=-2:LRA=7',
-                    '-ar', '24000', '-ac', '1', '-b:a', '64k', dst], check=True)
+                    '-ar', '24000', '-ac', '1', '-b:a', '64k', dst], check=True, timeout=20)
     if dst.stat().st_size < 1000:
         raise ValueError('Empty recording')
 
@@ -47,9 +47,10 @@ async def record(key, text):
                 fallback.append(key)
                 src = Path(folder) / 'speech.wav'
                 subprocess.run(['espeak-ng', '-v', 'cs+f3', '-s', '145', '-w', src, '--stdin'],
-                               input=text.encode(), check=True)
+                               input=text.encode(), check=True, timeout=20)
                 await asyncio.to_thread(encode, src, dst)
             clips[key] = name
+            print("Recorded", name, flush=True)
 
 
 async def main():
