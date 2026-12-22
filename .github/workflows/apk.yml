@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: apk
+  group: apk-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   sestav:
@@ -20,6 +20,7 @@ jobs:
         run: |
           node --check app/assets/js/app.js
           node --check app/assets/js/data.js
+          node tests/generators.cjs
       - name: Podpisovy klic
         id: klic
         run: |
@@ -41,7 +42,7 @@ jobs:
         run: |
           V=$(tr -d '[:space:]' < VERSION)
           if gh release view v$V >/dev/null 2>&1; then
-            echo "Vydani v$V uz existuje (nelze mu pridat soubory). Zvys cislo ve VERSION a nahraj znovu."; exit 1
+            echo "Vydani v$V uz existuje; preskakuji publikaci."; exit 0
           fi
           gh release create v$V --draft --target $GITHUB_SHA --title Matematikanek-$V --notes 'Stahnete APK do mobilu nebo tabletu a otevrete ho.'
           gh release upload v$V vystup/Matematikanek-$V.apk --clobber
