@@ -400,12 +400,58 @@ else if(a=='pin'){var p=prompt('Nový PIN (4–8 číslic)');if(/^\d{4,8}$/.test
 else if(a=='profily'){A.innerHTML="<div class='stred'><div class='titul'>Dětské profily</div>"+Object.keys(profiles.items).map(function(id){return "<button class='tl' data-a='profil' data-id='"+esc(id)+"'>"+esc(profiles.items[id].name)+"</button>";}).join('')+"<button class='tl' data-a='newprofile'>Nové dítě</button><button class='tl' data-a='domu'>Zpět</button></div>";}
 else if(a=='profil'){uloz();profiles.active=b.getAttribute('data-id');save=profiles.items[profiles.active].data;uloz();domu();}
 else if(a=='newprofile'){var name=prompt('Jméno dítěte');if(name&&name.trim()){uloz();var id=String(Date.now());profiles.items[id]={name:name.trim().slice(0,60),data:{s:{},v:{},snd:1,say:1}};profiles.active=id;save=profiles.items[id].data;uloz();domu();}}
-else if(a=='backup'){uloz();var copy=JSON.parse(JSON.stringify(profiles));delete copy.pin;var json=JSON.stringify({format:'matematikanek',version:1,profiles:copy});if(window.NativeBackup)NativeBackup.exportData(json);else prompt('Zkopírujte zálohu',json);}
+else if(a=='backup'){uloz();var copy=JSON.parse(JSON.stringify(profiles));delete copy.pin;Object.keys(copy.items).forEach(function(id){delete copy.items[id].data.pending;});var json=JSON.stringify({format:'matematikanek',version:1,profiles:copy});if(window.NativeBackup)NativeBackup.exportData(json);else prompt('Zkopírujte zálohu',json);}
 else if(a=='restore'){if(window.NativeBackup)NativeBackup.importData();else{var raw=prompt('Vložte zálohu');if(raw)window.restoreBackup(raw);}}
 else if(a=='stats'){A.innerHTML="<div class='stred album'><div class='titul'>Výsledky</div>"+VSE.filter(function(u){return save.stats&&save.stats[u.id];}).map(function(u){var x=save.stats[u.id];return "<div>"+esc(u.n)+": "+Math.round(100*x.correct/x.total)+" % ("+x.total+")</div>";}).join('')+"<button class='tl' data-a='domu'>Zpět</button></div>";}
 else if(a=='reset'){if(b.getAttribute('data-j')){save.s={};save.v={};delete save.st;delete save.vd;delete save.bonus;delete save.pending;delete save.stats;uloz();domu();}else{b.setAttribute('data-j','1');b.textContent='Opravdu? Klepni znovu';}}
 });
-window.restoreBackup=function(raw){try{var x=JSON.parse(raw),p=x.profiles;if(x.format!=='matematikanek'||x.version!==1||!p||!p.items||!p.items[p.active])throw Error();Object.keys(p.items).forEach(function(k){var a=p.items[k];if(!a||typeof a.name!=='string'||!a.data||typeof a.data.s!=='object'||!a.data.s||typeof a.data.v!=='object'||!a.data.v)throw Error();delete a.data.pending;Object.keys(a.data.s).forEach(function(id){if(!Number.isInteger(a.data.s[id])||a.data.s[id]<0||a.data.s[id]>5)throw Error();});});if(!confirm('Nahradit všechny místní profily zálohou?'))return;p.pin=profiles.pin;profiles=p;save=p.items[p.active].data;uloz();domu();}catch(e){alert('Neplatná záloha. Data nebyla obnovena.');}};
+function checkedProfiles(raw){
+  var x=JSON.parse(raw),p=x.profiles;
+  function check(condition){if(!condition)throw Error('Neplatná záloha');}
+  function object(v){return v&&typeof v==='object'&&!Array.isArray(v);}
+  function count(v){return Number.isSafeInteger(v)&&v>=0;}
+  function day(v){return typeof v==='string'&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(v);}
+  check(x.format==='matematikanek'&&x.version===1&&object(p)&&object(p.items));
+  check(typeof p.active==='string'&&Object.prototype.hasOwnProperty.call(p.items,p.active));
+  var result={active:p.active,items:{}};
+  Object.keys(p.items).forEach(function(id){
+    var child=p.items[id],d=child.data;
+    check(/^\d{1,20}$/.test(id)&&typeof child.name==='string'&&child.name.trim()&&child.name.length<=60);
+    check(object(d)&&object(d.s)&&object(d.v));
+    var clean={s:{},v:{},stats:{},say:d.say===0?0:1,snd:d.snd===0?0:1};
+    if(d.tr!=null){check(count(d.tr)&&d.tr>=1&&d.tr<=9);clean.tr=d.tr;}
+    if(d.bonus!=null){check(count(d.bonus));clean.bonus=d.bonus;}
+    if(d.vd){check(day(d.vd));clean.vd=d.vd;}
+    if(d.st){check(day(d.st.d)&&count(d.st.n));clean.st={d:d.st.d,n:d.st.n};}
+    if(d.stats!=null)check(object(d.stats));
+    ['s','v','stats'].forEach(function(field){
+      Object.keys(d[field]||{}).forEach(function(key){
+        check(VSE.some(function(u){return u.id===key;}));
+        var value=d[field][key];
+        if(field==='stats'){
+          check(object(value)&&count(value.total)&&value.total>0&&count(value.correct)&&value.correct<=value.total);
+          clean.stats[key]={total:value.total,correct:value.correct};
+        }else{
+          check(count(value)&&value<=(field==='s'?5:1));
+          clean[field][key]=value;
+        }
+      });
+    });
+    result.items[id]={name:child.name,data:clean};
+  });
+  return result;
+}
+window.restoreBackup=function(raw){
+  var next;
+  try{next=checkedProfiles(raw);}catch(e){alert('Neplatná záloha. Data nebyla obnovena.');return;}
+  if(!confirm('Nahradit všechny místní profily zálohou? Rozpracovaná cvičení se nepřenášejí.'))return;
+  next.pin=profiles.pin;
+  try{localStorage.setItem('mmProfiles',JSON.stringify(next));}
+  catch(e){alert('Zálohu nelze uložit. Původní profily zůstaly zachované.');return;}
+  profiles=next;save=next.items[next.active].data;
+  try{localStorage.setItem('mm2',JSON.stringify(save));}catch(e){}
+  domu();
+};
 window.stopAudio=stopAudio;
 window.zpet=function(){stopAudio();if(zavriOv())return true;if(L){ov(`Opravdu skončit?<button class='tl' data-a='zustan'>Zůstat</button><button class='tl' data-a='domu'>Skončit</button>`);return true;}
 if(A.querySelector('.mapa')||A.querySelector('.mozn'))return A.querySelector('.mapa')?false:(domu(),true);domu();return true;};

@@ -75,7 +75,7 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onPause() { super.onPause(); web.onPause(); }
+    protected void onPause() { web.evaluateJavascript("window.stopAudio && window.stopAudio()", null); web.onPause(); super.onPause(); }
 
     @Override
     protected void onResume() { super.onResume(); web.onResume(); }
