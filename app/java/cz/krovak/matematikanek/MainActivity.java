@@ -13,11 +13,11 @@ public class MainActivity extends Activity {
     private WebView web;
     private String pendingBackup;
     public class Backup {
-        @android.webkit.JavascriptInterface public void exportData(String data) {
-            runOnUiThread(() -> { pendingBackup=data; android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT); i.setType("application/json"); i.addCategory(android.content.Intent.CATEGORY_OPENABLE); i.putExtra(android.content.Intent.EXTRA_TITLE,"matematikanek-zaloha.json"); startActivityForResult(i,41); });
+        @android.webkit.JavascriptInterface public void exportData(final String data) {
+            runOnUiThread(new Runnable(){ public void run(){ pendingBackup=data; android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT); i.setType("application/json"); i.addCategory(android.content.Intent.CATEGORY_OPENABLE); i.putExtra(android.content.Intent.EXTRA_TITLE,"matematikanek-zaloha.json"); startActivityForResult(i,41); }});
         }
         @android.webkit.JavascriptInterface public void importData() {
-            runOnUiThread(() -> { android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT); i.setType("application/json"); i.addCategory(android.content.Intent.CATEGORY_OPENABLE); startActivityForResult(i,42); });
+            runOnUiThread(new Runnable(){ public void run(){ android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT); i.setType("application/json"); i.addCategory(android.content.Intent.CATEGORY_OPENABLE); startActivityForResult(i,42); }});
         }
     }
     @Override protected void onActivityResult(int request,int result,android.content.Intent data) {
