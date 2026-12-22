@@ -3,7 +3,13 @@ var DESET=['','','dvacet','třicet','čtyřicet','padesát','šedesát','sedmdes
 var STA=['','sto','dvě stě','tři sta','čtyři sta','pět set','šest set','sedm set','osm set','devět set'];
 var TIS=['','tisíc','dva tisíce','tři tisíce','čtyři tisíce','pět tisíc','šest tisíc','sedm tisíc','osm tisíc','devět tisíc'];
 function dvojice(n){return n<20?CISLA19[n]:DESET[Math.floor(n/10)]+(n%10?' '+CISLA19[n%10]:'');}
-function casti(n){if(n<0||n>9999||n%1)return null;var r=[];if(n>=1000)r.push(TIS[Math.floor(n/1000)]);var z=n%1000;if(z>=100)r.push(STA[Math.floor(z/100)]);var d=z%100;if(d>0||r.length==0)r.push(dvojice(d));return r;}
+function casti(n){if(!Number.isSafeInteger(n)||n<0)return null;
+if(n>=10000){
+  var scale=n>=1000000?1000000:1000,high=Math.floor(n/scale),low=n%scale;
+  var head=scale===1000?casti(high).concat('tisíc'):
+    high===1?['milion']:casti(high).concat(high<=4?'miliony':'milionů');
+  return low?head.concat(casti(low)):head;
+}var r=[];if(n>=1000)r.push(TIS[Math.floor(n/1000)]);var z=n%1000;if(z>=100)r.push(STA[Math.floor(z/100)]);var d=z%100;if(d>0||r.length==0)r.push(dvojice(d));return r;}
 function SK(n,f){return n==1?f[0]:(n>=2&&n<=4)?f[1]:f[2];}
 var OPW={'+':'plus','−':'minus','×':'krát',':':'děleno'};
 var DES=['desítka','desítky','desítek'],JED=['jednotka','jednotky','jednotek'];
@@ -79,7 +85,7 @@ var TRIDY=[
 ["c4", "Násobilka 6 až 10", "✖️", ["Velkou násobilku se nauč po řadách. Když něco zapomeneš, vždy si to můžeš dopočítat sčítáním.", "Sedmkrát osm je padesát šest. Pomůže ti, že pětkrát osm je čtyřicet a dvakrát osm je šestnáct.", "Tip: Devítkou se násobí snadno: součet číslic výsledku je vždy devět."]],
 ["c5", "Dělení", "➗", ["Dělení je opak násobení. Když víš, že šestkrát čtyři je dvacet čtyři, víš i, že dvacet čtyři děleno čtyřmi je šest.", "Dělit znamená rozdělit na stejné díly. Dvanáct dělíme na tři díly po čtyřech.", "Tip: Když neumíš dělit, hledej v násobilce."]],
 ["c6", "Dělení se zbytkem", "🧮", ["Když se číslo nedá rozdělit beze zbytku, něco zbude. Sedmnáct děleno pěti je tři a zbytek dva.", "Najdi největší násobek, který se vejde. Pětkrát tři je patnáct, do sedmnácti zbývají dvě.", "Tip: Zbytek je vždy menší než číslo, kterým dělíš."]],
-["c7", "Zlomky", "🍕", ["Polovina jsou dvě stejné části z celku. Třetina jsou tři stejné části a čtvrtina čtyři stejné části.", "Zlomek zapisujeme číslem dole a nahoře. Dole je, na kolik dílů jsme celek rozdělili, a nahoře kolik dílů bereme.", "Tip: Čím víc dílů, tím jsou menší. Čtvrtina je menší než polovina."]],
+["c7", "Zlomky", "🍕", ["Polovina je jeden ze dvou stejných dílů celku. Třetina je jeden ze tří a čtvrtina jeden ze čtyř stejných dílů.", "Zlomek zapisujeme číslem dole a nahoře. Dole je, na kolik dílů jsme celek rozdělili, a nahoře kolik dílů bereme.", "Tip: Čím víc dílů, tím jsou menší. Čtvrtina je menší než polovina."]],
 ["c8", "Obvod", "🔲", ["Obvod je součet délek všech stran útvaru. Obvod čtverce spočítáš jako čtyřikrát strana.", "U obdélníku jsou protější strany stejné. Obvod je dvakrát délka plus dvakrát šířka.", "Tip: Obvod je cesta, kterou ujdeš kolem dokola."]],
 ["c9", "Jednotky", "⚖️", ["Převody si pamatuj: metr má sto centimetrů, kilometr má tisíc metrů, kilogram má tisíc gramů a hodina má šedesát minut.", "Když převádíš na menší jednotku, násobíš. Dva kilometry je dva tisíce metrů.", "Tip: Menší jednotka znamená větší číslo."]],
 ["c10", "Římské číslice", "🏛️", ["Římské číslice zapisujeme písmeny. Pět je velké ve a deset je velké iks. Menší číslice před větší se odečítá.", "Jedna je jedna čárka, dvě jsou dvě čárky a tři jsou tři čárky. Čtyři je čárka před pětkou a šest je pětka s čárkou.", "Tip: Menší číslice za větší se přičítá, před větší se odečítá."]],
@@ -141,6 +147,55 @@ var TRIDY=[
 ];
 TRIDY=TRIDY.concat([{"n":7,"t":"7. třída","tema":"Poměry a algebra","u":[["g1","Poměr","⚖️",["Poměr a:b porovnává dvě veličiny.","Obě části poměru násobíme stejným číslem.","Tip: 2:3 = 4:6."]],["g2","Procenta","💯",["Procento je jedna setina.","Deset procent získáš dělením deseti.","Tip: nejprve vypočti jedno procento."]],["g3","Přímá úměrnost","📈",["Při přímé úměrnosti je podíl veličin konstantní.","Dvojnásobek množství stojí dvojnásobek ceny.","Tip: zjisti cenu jedné jednotky."]]]},{"n":8,"t":"8. třída","tema":"Mocniny a geometrie","u":[["h1","Druhá odmocnina","√",["Odmocnina z druhé mocniny nezáporného čísla je původní číslo.","Například odmocnina z 49 je 7.","Tip: použij násobilku."]],["h2","Pythagorova věta","📐",["V pravoúhlém trojúhelníku platí a²+b²=c².","Přepona je nejdelší strana.","Tip: sečti druhé mocniny odvěsen."]],["h3","Lineární rovnice","✏️",["Na obou stranách rovnice provádíme stejné operace.","Neznámou izolujeme na jedné straně.","Tip: výsledek dosaď do rovnice."]]]},{"n":9,"t":"9. třída","tema":"Funkce a statistika","u":[["i1","Lineární funkce","📊",["Lineární funkce má tvar y=ax+b.","Pro dané x vypočítáme y dosazením.","Tip: nejprve násob, potom přičti."]],["i2","Soustavy rovnic","🧩",["Soustava hledá hodnoty splňující obě rovnice.","Sečtením rovnic lze odstranit jednu neznámou.","Tip: zkontroluj obě rovnice."]],["i3","Pravděpodobnost","🎲",["U stejně pravděpodobných výsledků dělíme počet příznivých výsledků počtem všech.","Pravděpodobnost leží mezi nulou a jednou.","Tip: při výpočtu procent násob stem."]]]}]);
 ([[7,"g4","Zlomky","🍕","Zlomky se stejným jmenovatelem sčítáme sečtením čitatelů.","Jmenovatel zůstává stejný.","Tip: výsledek zkrať, pokud to jde."],[7,"g5","Nepřímá úměrnost","⏳","Při nepřímé úměrnosti je součin veličin konstantní.","Dvakrát více pracovníků zvládne stejnou práci za polovinu času.","Tip: vynásob původní počet pracovníků časem."],[7,"g6","Měřítko mapy","🗺️","Měřítko 1:n znamená, že jedna jednotka na mapě odpovídá n jednotkám ve skutečnosti.","Při převodu používej stejné jednotky.","Tip: 100 000 cm je jeden kilometr."],[8,"h4","Výrazy","📝","Číselnou hodnotu výrazu získáš dosazením za proměnnou.","Nejprve počítej mocniny a násobení.","Tip: záporné číslo dosazuj do závorky."],[8,"h5","Kruh","⭕","Obsah kruhu je πr².","Obvod kruhu je 2πr.","Tip: poloměr je polovina průměru."],[8,"h6","Válec","🥫","Objem válce je πr²v.","Obsah podstavy násobíme výškou.","Tip: výsledek objemu je v krychlových jednotkách."],[9,"i4","Podobnost","📐","Podobné útvary mají odpovídající úhly stejné a strany ve stejném poměru.","Koeficient podobnosti násobí délky.","Tip: vypočti poměr odpovídajících stran."],[9,"i5","Jehlan","🔺","Objem jehlanu je třetina součinu obsahu podstavy a výšky.","U čtvercové podstavy je obsah a².","Tip: nezapomeň dělit třemi."],[9,"i6","Medián","📊","Medián je prostřední hodnota seřazených dat.","Při sudém počtu hodnot je medián průměr dvou prostředních.","Tip: nejprve seřaď čísla."]]).forEach(function(t){TRIDY[t[0]-1].u.push([t[1],t[2],t[3],t.slice(4)]);});
+FRAZE=FRAZE.concat([
+  "ku",
+  "se rovná",
+  "ku kolika",
+  "procent z čísla",
+  "Jeden sešit stojí",
+  "korun. Kolik korun stojí",
+  "sešitů?",
+  "Druhá odmocnina z čísla",
+  "Odvěsny mají",
+  "a",
+  "centimetrů. Jak dlouhá je přepona v centimetrech?",
+  "krát iks plus",
+  "Urči iks.",
+  "ypsilon se rovná",
+  "krát iks",
+  "iks se rovná",
+  "Urči ypsilon.",
+  "iks plus ypsilon se rovná",
+  "iks minus ypsilon se rovná",
+  "V sáčku je",
+  "červených a",
+  "modrých kuliček. Jaká je pravděpodobnost červené v procentech?",
+  "lomeno",
+  "doplň čitatel",
+  "pracovníků pracuje",
+  "hodin. Za kolik hodin práci zvládne",
+  "stejně výkonných pracovníků?",
+  "Měřítko jedna ku",
+  "Kolik kilometrů odpovídá",
+  "centimetrům?",
+  "krát iks na druhou plus",
+  "pro iks rovno",
+  "Obsah kruhu s poloměrem",
+  "centimetrů je kolikrát pí centimetrů čtverečních?",
+  "Válec má poloměr",
+  "centimetrů, výška",
+  "centimetrů. Objem je kolikrát pí centimetrů krychlových?",
+  "Strana měří",
+  "centimetrů. Zvětši ji v poměru",
+  "ku jedné. Jaká je nová délka v centimetrech?",
+  "Jehlan: čtvercová podstava",
+  "centimetrů. Jaký je objem v centimetrech krychlových?",
+  "Medián",
+  "milion",
+  "miliony",
+  "milionů",
+  "čárka"
+]);
 function vsechnyZvuky(){var o={};function p(t){o['T:'+t]=t;}
 var i,j,k;for(i=0;i<100;i++)p(i<20?CISLA19[i]:DESET[Math.floor(i/10)]+(i%10?' '+CISLA19[i%10]:''));
 for(i=1;i<10;i++){p(STA[i]);p(TIS[i]);}

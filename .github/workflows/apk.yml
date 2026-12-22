@@ -18,6 +18,13 @@ jobs:
           node --check app/assets/js/app.js
           node --check app/assets/js/data.js
           node tests/generators.cjs
+      - name: Czech offline recordings
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
+          python3 -m venv "$RUNNER_TEMP/voice"
+          "$RUNNER_TEMP/voice/bin/pip" install edge-tts==7.2.7
+          "$RUNNER_TEMP/voice/bin/python" nastroje/dabing-beta.py
       - name: Podpisovy klic
         id: klic
         env:

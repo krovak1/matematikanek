@@ -17,4 +17,5 @@ grep -F "package: name='cz.krovak.matematikanek' versionCode='$(cat VERSION_CODE
 grep -Fx "sdkVersion:'24'" build/badging.txt
 if grep -q 'android.permission.INTERNET' build/badging.txt; then exit 1; fi
 unzip -tq "$APK"
+python3 tests/apk.py "$APK"
 sha256sum "$APK"

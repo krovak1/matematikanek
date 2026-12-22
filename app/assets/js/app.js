@@ -26,7 +26,7 @@ if(f.length&&f.every(Boolean)){var i=0;(function dalsi(){if(my!=TOK||i>=f.length
 else{try{var u=new SpeechSynthesisUtterance(list.join(' '));u.lang='cs-CZ';u.rate=0.9;window.speechSynthesis.speak(u);}catch(e){}}}
 function ex(tokens){var r=[];tokens.forEach(function(t){
 if(typeof t=='number'){if(t<0){r.push('minus');t=-t;}var c=casti(t);if(c)r=r.concat(c);else r.push(String(t));}
-else if(typeof t=='object'){var p=t.d.split(',');r=r.concat(ex([+p[0]]));if(p[1]===undefined)return;r.push('celá');var f=p[1];for(var i=0;i<f.length&&f[i]=='0';i++)r.push('nula');r=r.concat(ex([+f]));}
+else if(typeof t=='object'){var p=t.d.split(',');r=r.concat(ex([+p[0]]));if(p[1]===undefined)return;r.push('čárka');p[1].split('').forEach(function(digit){r.push(CISLA19[+digit]);});}
 else r.push(t);});return r;}
 /* ---------- konfety ---------- */
 var KC=document.getElementById('konf'),kx=KC.getContext('2d'),part=[],krun=false;
@@ -161,7 +161,7 @@ return{key:'po'+q,q:q+' = ?',s:[V('kolikje')].concat(s),o:nOpts(ans)};},
 prumer:function(){var cnt=Math.random()<0.5?3:4,m=R(4,20+BOOST*20),nums=[],sum=0,i;for(i=0;i<cnt-1;i++){var x=m+R(-3,3);nums.push(x);sum+=x;}nums.push(m*cnt-sum);return{key:'pm'+nums.join(','),s:['Jaký je průměr čísel'].concat(nums),q:'Jaký je průměr čísel '+nums.join(', ')+'?',o:nOpts(m)};},
 uhly:function(){var T=[['ostrý',[20,35,45,60,75]],['pravý',[90]],['tupý',[105,120,135,150,165]],['přímý',[180]]],t=pick(T),deg=pick(t[1]);return{key:'uh'+deg,s:['Jaký je tento úhel?'],v:uhelSvg(deg),o:shuffle(T).map(function(x){return{h:x[0],ok:x===t};})};},
 souradnice:function(){var x=R(1,5),y=R(1,5),cand=[[x,y],[y,x],[x,y%5+1],[x%5+1,y],[x,Math.max(0,y-1)]],o=[],i;for(i=0;i<cand.length&&o.length<4;i++){var k=cand[i];if(!o.some(function(z){return z[0]==k[0]&&z[1]==k[1];}))o.push(k);}return{key:'so'+x+y,s:['Jaké jsou souřadnice bodu?'],v:mrizSvg(x,y),o:shuffle(o).map(function(k){return{h:'('+k[0]+', '+k[1]+')',ok:k[0]==x&&k[1]==y};})};},
-zlsc:function(){var n=R(4,10+BOOST*2),a=R(1,n-2),b=R(1,n-1-a),s=a+b,c=[[s,n],[s,2*n],[s+1,n],[Math.max(1,s-1),n],[a,n+b]],o=[],i;for(i=0;i<c.length&&o.length<4;i++){if(!o.some(function(z){return z[0]==c[i][0]&&z[1]==c[i][1];}))o.push(c[i]);}return{key:'zs'+a+b+n,s:['Kolik je součet zlomků?'],v:frac(a,n)+`<div class='znak'>+</div>`+frac(b,n),o:shuffle(o).map(function(z){return{h:frac(z[0],z[1]),ok:z[0]==s&&z[1]==n};})};},
+zlsc:function(){var n=R(4,10+BOOST*2),a=R(1,n-2),b=R(1,n-1-a),s=a+b,c=[[s,n],[s,2*n],[s+1,n],[Math.max(1,s-1),n],[a,n+b]],o=[],i;for(i=0;i<c.length&&o.length<4;i++){if(!o.some(function(z){return z[0]==c[i][0]&&z[1]==c[i][1];}))o.push(c[i]);}return{key:'zs'+a+b+n,s:['Kolik je',a,'lomeno',n,'plus',b,'lomeno',n],v:frac(a,n)+`<div class='znak'>+</div>`+frac(b,n),o:shuffle(o).map(function(z){return{h:frac(z[0],z[1]),ok:z[0]==s&&z[1]==n};})};},
 procz:function(){var p=pick([10,20,25,50,75]),base={10:10,20:5,25:4,50:2,75:4}[p],n=R(2,Math.floor((20+BOOST*20)/1))*base;return{key:'pz'+p+n,s:[V('kolikje'),PROCW[p],n],q:'Kolik je '+p+' % z čísla '+n+'?',o:nOpts(n*p/100)};},
 desn:function(){var A=R(11,99+BOOST*100),op=pick([10,100,0.1]),x=cs(A/10),ans=op==0.1?A/100:A*op/10,o=[ans,ans*10,ans/10,op==100?ans/10:ans*100].filter(function(v,k,arr){return arr.indexOf(v)==k;});var g=0;while(o.length<4&&g++<20)o.push(+(ans+g/10).toFixed(4));return{key:'dn'+A+op,s:[V('kolikje'),{d:x},op==0.1?'děleno':'krát',op==0.1?10:op],q:x+(op==0.1?' : 10':' \u00d7 '+op)+' = ?',o:shuffle(o.slice(0,4)).map(function(v){return{h:cs(v),ok:v===ans};})};},
 desodc:function(){var A=R(21,99+BOOST*100),B=R(1,A-1),x=cs(A/10),y=cs(B/10),r=A-B;return{key:'do'+A+'_'+B,s:[V('kolikje'),{d:x},'minus',{d:y}],q:x+' \u2212 '+y+' = ?',o:shuffle([r,r+1,r-1,r+10].filter(function(v){return v>0;})).map(function(v){return{h:cs(v/10),ok:v===r};})};},
@@ -278,25 +278,25 @@ f8:function(d){return Math.random()<0.5?G.desn():G.desodc();},
 f9:function(d){return G.poradi([2,3,4]);},
 f10:function(d){return G.slovni(5,d);}
 };
-function advanced(q,a){return {key:q,s:[q],q:q,o:nOpts(a,true)};}
-GEN.g1=function(d){var a=R(2,8),b=R(2,9),k=R(2,4+d+BOOST);return advanced(a+':'+b+' = '+a*k+':?',b*k);};
-GEN.g2=function(d){var a=R(2,20)*10,p=R(1,9)*10;return advanced(p+' % z '+a,a*p/100);};
-GEN.g3=function(d){var a=R(2,20),b=R(2,10+d+BOOST);return advanced('Jeden sešit stojí '+a+' Kč. Kolik Kč stojí '+b+' sešitů?',a*b);};
-GEN.h1=function(d){var a=R(2,12+d+BOOST);return advanced('√'+a*a,a);};
-GEN.h2=function(d){var k=R(1,3+d+BOOST);return advanced('Odvěsny mají '+3*k+' a '+4*k+' cm. Jak dlouhá je přepona v cm?',5*k);};
-GEN.h3=function(d){var x=R(-5-d,10+d),a=R(2,8),b=R(1,12);return advanced(a+'x + '+b+' = '+(a*x+b)+'. Urči x.',x);};
-GEN.i1=function(d){var a=R(2,8),b=R(-5,9),x=R(-5,10+d);return advanced('y = '+a+'x '+(b<0?'− '+(-b):'+ '+b)+', x = '+x+'. Urči y.',a*x+b);};
-GEN.i2=function(d){var x=R(1,12+d),y=R(1,12+d);return advanced('x + y = '+(x+y)+', x − y = '+(x-y)+'. Urči x.',x);};
-GEN.i3=function(d){var a=R(1,9);return advanced('V sáčku je '+a+' červených a '+(10-a)+' modrých kuliček. Pravděpodobnost červené v %?',a*10);};
-GEN.g4=function(d){var n=R(5,15+d),a=R(1,n-2),b=R(1,n-a);return advanced(a+'/'+n+' + '+b+'/'+n+' = ?/'+n,a+b);};
-GEN.g5=function(d){var a=R(2,8),b=R(2,5),h=R(2,8);return advanced(a+' pracovníků pracuje '+b*h+' hodin. Za kolik hodin práci zvládne '+a*b+' stejně výkonných pracovníků?',h);};
-GEN.g6=function(d){var a=R(1,15),b=R(1,5);return advanced('Měřítko 1 : '+b*100000+'. Kolik km odpovídá '+a+' cm?',a*b);};
-GEN.h4=function(d){var a=R(2,6),x=R(-5,8),b=R(1,9);return advanced(a+'x² + '+b+', x = '+x,a*x*x+b);};
-GEN.h5=function(d){var r=R(2,12);return advanced('Obsah kruhu s poloměrem '+r+' cm je ? × π cm².',r*r);};
-GEN.h6=function(d){var r=R(2,9),h=R(2,10);return advanced('Válec: r = '+r+' cm, výška '+h+' cm. Objem je ? × π cm³.',r*r*h);};
-GEN.i4=function(d){var a=R(2,10),k=R(2,5);return advanced('Strana měří '+a+' cm. Zvětši ji v poměru '+k+':1. Nová délka v cm?',a*k);};
-GEN.i5=function(d){var a=R(2,9),h=3*R(1,8);return advanced('Jehlan: čtvercová podstava '+a+' cm, výška '+h+' cm. Objem v cm³?',a*a*h/3);};
-GEN.i6=function(d){var a=Array.from({length:5},function(){return R(1,30);});return advanced('Medián: '+a.join(', '),a.slice().sort(function(x,y){return x-y;})[2]);};
+function advanced(q,a,tokens){return {key:q,s:tokens,q:q,o:nOpts(a,true)};}
+GEN.g1=function(d){var a=R(2,8),b=R(2,9),k=R(2,4+d+BOOST);return advanced(a+':'+b+' = '+a*k+':?',b*k,[a,'ku',b,'se rovná',a*k,'ku kolika']);};
+GEN.g2=function(d){var a=R(2,20)*10,p=R(1,9)*10;return advanced(p+' % z '+a,a*p/100,[p,'procent z čísla',a]);};
+GEN.g3=function(d){var a=R(2,20),b=R(2,10+d+BOOST);return advanced('Jeden sešit stojí '+a+' Kč. Kolik Kč stojí '+b+' sešitů?',a*b,['Jeden sešit stojí',a,'korun. Kolik korun stojí',b,'sešitů?']);};
+GEN.h1=function(d){var a=R(2,12+d+BOOST);return advanced('√'+a*a,a,['Druhá odmocnina z čísla',a*a]);};
+GEN.h2=function(d){var k=R(1,3+d+BOOST);return advanced('Odvěsny mají '+3*k+' a '+4*k+' cm. Jak dlouhá je přepona v cm?',5*k,['Odvěsny mají',3*k,'a',4*k,'centimetrů. Jak dlouhá je přepona v centimetrech?']);};
+GEN.h3=function(d){var x=R(-5-d,10+d),a=R(2,8),b=R(1,12);return advanced(a+'x + '+b+' = '+(a*x+b)+'. Urči x.',x,[a,'krát iks plus',b,'se rovná',(a*x+b),'Urči iks.']);};
+GEN.i1=function(d){var a=R(2,8),b=R(-5,9),x=R(-5,10+d);return advanced('y = '+a+'x '+(b<0?'− '+(-b):'+ '+b)+', x = '+x+'. Urči y.',a*x+b,['ypsilon se rovná',a,'krát iks',b<0?'minus':'plus',Math.abs(b),'iks se rovná',x,'Urči ypsilon.']);};
+GEN.i2=function(d){var x=R(1,12+d),y=R(1,12+d);return advanced('x + y = '+(x+y)+', x − y = '+(x-y)+'. Urči x.',x,['iks plus ypsilon se rovná',(x+y),'iks minus ypsilon se rovná',(x-y),'Urči iks.']);};
+GEN.i3=function(d){var a=R(1,9);return advanced('V sáčku je '+a+' červených a '+(10-a)+' modrých kuliček. Pravděpodobnost červené v %?',a*10,['V sáčku je',a,'červených a',(10-a),'modrých kuliček. Jaká je pravděpodobnost červené v procentech?']);};
+GEN.g4=function(d){var n=R(5,15+d),a=R(1,n-2),b=R(1,n-a);return advanced(a+'/'+n+' + '+b+'/'+n+' = ?/'+n,a+b,[a,'lomeno',n,'plus',b,'lomeno',n,'se rovná','doplň čitatel','lomeno',n]);};
+GEN.g5=function(d){var a=R(2,8),b=R(2,5),h=R(2,8);return advanced(a+' pracovníků pracuje '+b*h+' hodin. Za kolik hodin práci zvládne '+a*b+' stejně výkonných pracovníků?',h,[a,'pracovníků pracuje',b*h,'hodin. Za kolik hodin práci zvládne',a*b,'stejně výkonných pracovníků?']);};
+GEN.g6=function(d){var a=R(1,15),b=R(1,5);return advanced('Měřítko 1 : '+b*100000+'. Kolik km odpovídá '+a+' cm?',a*b,['Měřítko jedna ku',b*100000,'Kolik kilometrů odpovídá',a,'centimetrům?']);};
+GEN.h4=function(d){var a=R(2,6),x=R(-5,8),b=R(1,9);return advanced(a+'x² + '+b+', x = '+x,a*x*x+b,[a,'krát iks na druhou plus',b,'pro iks rovno',x]);};
+GEN.h5=function(d){var r=R(2,12);return advanced('Obsah kruhu s poloměrem '+r+' cm je ? × π cm².',r*r,['Obsah kruhu s poloměrem',r,'centimetrů je kolikrát pí centimetrů čtverečních?']);};
+GEN.h6=function(d){var r=R(2,9),h=R(2,10);return advanced('Válec: r = '+r+' cm, výška '+h+' cm. Objem je ? × π cm³.',r*r*h,['Válec má poloměr',r,'centimetrů, výška',h,'centimetrů. Objem je kolikrát pí centimetrů krychlových?']);};
+GEN.i4=function(d){var a=R(2,10),k=R(2,5);return advanced('Strana měří '+a+' cm. Zvětši ji v poměru '+k+':1. Nová délka v cm?',a*k,['Strana měří',a,'centimetrů. Zvětši ji v poměru',k,'ku jedné. Jaká je nová délka v centimetrech?']);};
+GEN.i5=function(d){var a=R(2,9),h=3*R(1,8);return advanced('Jehlan: čtvercová podstava '+a+' cm, výška '+h+' cm. Objem v cm³?',a*a*h/3,['Jehlan: čtvercová podstava',a,'centimetrů, výška',h,'centimetrů. Jaký je objem v centimetrech krychlových?']);};
+GEN.i6=function(d){var a=Array.from({length:5},function(){return R(1,30);});return advanced('Medián: '+a.join(', '),a.slice().sort(function(x,y){return x-y;})[2],['Medián'].concat(a));};
 function numeric(t){return t.u>=0&&VSE[t.u].tr>=7&&t.o.every(function(o){return /^[-−]?\d+$/.test(o.h);});}
 function keypad(){return "<div class='keypad'><output id='answer' aria-live='polite'></output><div class='keys'>"+['7','8','9','4','5','6','1','2','3','−','0','⌫'].map(function(k){return "<button data-a='key' data-key='"+k+"'>"+k+"</button>";}).join('')+"</div><button class='dal' data-a='submitnum'>Zkontrolovat</button><button class='tl' data-a='showchoices'>Zobrazit možnosti</button></div>";}
 /* ---------- obrazovky ---------- */
@@ -318,7 +318,9 @@ function otevri(i){var u=VSE[i];ov(`<div>${u.i} ${u.n}</div><button class='tl' d
 var TB=null,TVARY=['kruh','čtverec','obdélník','trojúhelník','pětiúhelník','šestiúhelník'];
 function strany(i){var t=VSE[i].uc;return [{t:t[0]},{ex:1},{t:t[1]},{t:t[2]}];}
 function odp(t){return t.o.filter(function(o){return o.ok;})[0].h;}
-function exSay(t){var s=ex(t.s),a=odp(t).split('&nbsp;').join('').split('−').join('-');if(/^-?\d+$/.test(a)){s.push('Odpověď je');s=s.concat(ex([+a]));}else if(TVARY.indexOf(a)>=0){s.push('Odpověď je');s.push(a);}return s;}
+function exSay(t){var s=ex(t.s),a=odp(t).split('&nbsp;').join('').split('−').join('-');if(/^-?\d+$/.test(a)){s.push('Odpověď je');s=s.concat(ex([+a]));}else if(/^-?\d+,\d+$/.test(a)){s.push('Odpověď je');s=s.concat(ex([{d:a}]));}
+else if(/^<span class='zl'>/.test(a)){var pair=a.match(/\d+/g);s.push('Odpověď je');s=s.concat(ex([+pair[0],'lomeno',+pair[1]]));}
+else if(TVARY.indexOf(a)>=0){s.push('Odpověď je');s.push(a);}return s;}
 function uceb(i,p){zavriOv();var u=VSE[i];save.v[u.id]=1;uloz();var pages=strany(i);p=p||0;if(!TB||TB.i!=i){BOOST=0;TB={i:i,ex:mk(GEN[u.id](0))};}TB.p=p;var pg=pages[p],last=p==pages.length-1;
 var body=pg.ex?`<div class='ukaz'><div class='ukt'>Ukázka</div><div class='vizual'>${TB.ex.v||''}</div><div class='bubl ucbub'><span>${TB.ex.q}</span><button class='rep' data-a='slyst'>🔊</button></div><div class='ukodp'>✅ ${odp(TB.ex)}</div></div>`:`<div class='bubl ucbub'><span>${pg.t}</span><button class='rep' data-a='slyst'>🔊</button></div>`;
 A.innerHTML=`<div class='stred'>${medved('v','vel')}<div class='titul'>${u.i} ${u.n}</div>${body}<div class='tecky'>${pages.map(function(x,k){return `<i class='${k==p?'on':''}'></i>`;}).join('')}</div><div class='tlr'>${p>0?`<button class='tl' data-a='tbp' data-k='${p-1}'>◀</button>`:''}${last?`<button class='dal' data-a='start' data-k='${i}'>▶ Cvičit</button>`:`<button class='dal' data-a='tbp' data-k='${p+1}'>Dál ▶</button>`}</div><button class='tl' data-a='domu'>Zavřít</button></div>`;
@@ -347,7 +349,7 @@ function vyber(k){if(L.zam)return;L.zam=true;var t=L.t,ok=t.o[k].ok,b=A.querySel
 b[k].className+=ok?' dobre':' spatne';if(!ok){t.o.forEach(function(o,j){if(o.ok)b[j].className+=' dobre';});}
 var p=document.getElementById('pata');p.className='pata '+(ok?'ok':'bad');L.q.shift();save.stats=save.stats||{};var sid=VSE[t.u].id,stat=save.stats[sid]||(save.stats[sid]={total:0,correct:0});stat.total++;if(ok)stat.correct++;
 if(ok){L.hot++;ton(660,0.12);ton(880,0.2,0.12);var rc=b[k].getBoundingClientRect?b[k].getBoundingClientRect():null;konfety(30,rc?rc.left+rc.width/2:0,rc?rc.top+rc.height/2:0);var c=pick(CHVALA);p.innerHTML=`${medved('j','mala')}<span class='txt'>${c}</span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([c]);}
-else{L.mist++;L.q.push(t);ton(220,0.3,0,'triangle');var nv=V('nevadi'),tip=(t.u>=0&&VSE[t.u])?VSE[t.u].uc[2]:'';p.innerHTML=`${medved('s','mala')}<span class='txt'>${nv}<small class='tip'>💡 ${tip}</small></span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([nv]);}save.pending=L.q.length?L:null;uloz();}
+else{L.mist++;L.q.push(t);ton(220,0.3,0,'triangle');var nv=V('nevadi'),tip=(t.u>=0&&VSE[t.u])?VSE[t.u].uc[2]:'';p.innerHTML=`${medved('s','mala')}<span class='txt'>${nv}<small class='tip'>💡 ${tip}</small></span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj(tip?[nv,tip]:[nv]);}save.pending=L.q.length?L:null;uloz();}
 function dal(){save.pending=L.q.length?L:null;uloz();if(L.q.length==0)vysl();else lekce();}
 function vysl(){save.pending=null;uloz();var pass=L.mist<=2,nova=false;
 if(pass)zapisSerii();
@@ -367,6 +369,7 @@ var o=e.target.closest('.o');
 if(o&&L&&L.t&&L.t.tap&&!L.zam&&!o.getAttribute('data-n')){L.p++;o.setAttribute('data-n',L.p);o.insertAdjacentHTML('beforeend','<b>'+L.p+'</b>');ton(500+L.p*30,0.1);hraj(ex([L.p]));return;}
 var b=e.target.closest('[data-a]');if(!b)return;
 var a=b.getAttribute('data-a'),k=+b.getAttribute('data-k');
+if(['start','uceb','tbp','kniha','konec','say','dal','rodic'].indexOf(a)>=0)stopAudio();
 if(a=='start')start(k);
 else if(a=='otevri')otevri(k);
 else if(a=='uceb'){TB=null;uceb(k,0);}
@@ -403,7 +406,8 @@ else if(a=='stats'){A.innerHTML="<div class='stred album'><div class='titul'>Vý
 else if(a=='reset'){if(b.getAttribute('data-j')){save.s={};save.v={};delete save.st;delete save.vd;delete save.bonus;delete save.pending;delete save.stats;uloz();domu();}else{b.setAttribute('data-j','1');b.textContent='Opravdu? Klepni znovu';}}
 });
 window.restoreBackup=function(raw){try{var x=JSON.parse(raw),p=x.profiles;if(x.format!=='matematikanek'||x.version!==1||!p||!p.items||!p.items[p.active])throw Error();Object.keys(p.items).forEach(function(k){var a=p.items[k];if(!a||typeof a.name!=='string'||!a.data||typeof a.data.s!=='object'||!a.data.s||typeof a.data.v!=='object'||!a.data.v)throw Error();delete a.data.pending;Object.keys(a.data.s).forEach(function(id){if(!Number.isInteger(a.data.s[id])||a.data.s[id]<0||a.data.s[id]>5)throw Error();});});if(!confirm('Nahradit všechny místní profily zálohou?'))return;p.pin=profiles.pin;profiles=p;save=p.items[p.active].data;uloz();domu();}catch(e){alert('Neplatná záloha. Data nebyla obnovena.');}};
-window.zpet=function(){if(zavriOv())return true;if(L){ov(`Opravdu skončit?<button class='tl' data-a='zustan'>Zůstat</button><button class='tl' data-a='domu'>Skončit</button>`);return true;}
+window.stopAudio=stopAudio;
+window.zpet=function(){stopAudio();if(zavriOv())return true;if(L){ov(`Opravdu skončit?<button class='tl' data-a='zustan'>Zůstat</button><button class='tl' data-a='domu'>Skončit</button>`);return true;}
 if(A.querySelector('.mapa')||A.querySelector('.mozn'))return A.querySelector('.mapa')?false:(domu(),true);domu();return true;};
 window.__t={GEN:GEN,VSE:VSE,mk:mk,ex:ex,exSay:exSay,strany:strany,cur:function(){return L;},setB:function(b){BOOST=b;}};
 domu();
