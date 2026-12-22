@@ -1,8 +1,8 @@
-# Matematikánek 2.0 beta 1
+# Matematikánek 4.0
 
 Větev `developer` sestaví podepsané APK do artefaktu Matematikanek-APK.
 Verze v souboru VERSION a rostoucí číslo v souboru VERSION_CODE se spravují samostatně.
-Při další aktualizaci zvyš obě hodnoty. Beta číslo 30503 navazuje na 30502.
+Při další aktualizaci zvyš obě hodnoty. Verze 4.0.0 má číslo 40000 a navazuje na betu 30503.
 
 ## Sestavení
 

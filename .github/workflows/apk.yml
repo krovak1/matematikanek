@@ -32,7 +32,10 @@ jobs:
         timeout-minutes: 6
         run: |
           export PATH="$RUNNER_TEMP/voice/bin:$PATH"
-          python -u nastroje/dabing-beta.py
+          python -u nastroje/dabing-beta.py | tee "$RUNNER_TEMP/voice.log"
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            grep -E 'Czech fallback 0$' "$RUNNER_TEMP/voice.log"
+          fi
       - name: Podpisovy klic
         id: klic
         env:
@@ -57,20 +60,8 @@ jobs:
         with:
           name: Matematikanek-APK
           path: vystup/*.apk
-      - name: Vydani
-        if: steps.klic.outputs.mam == 'ano' && github.ref == 'refs/heads/main'
-        env: {GH_TOKEN: '${{ github.token }}'}
-        run: |
-          V=$(tr -d '[:space:]' < VERSION)
-          if gh release view v$V >/dev/null 2>&1; then
-            echo "Vydani v$V uz existuje; preskakuji publikaci."; exit 0
-          fi
-          gh release create v$V --draft --target $GITHUB_SHA --title Matematikanek-$V --notes 'Stahnete APK do mobilu nebo tabletu a otevrete ho.'
-          gh release upload v$V vystup/Matematikanek-$V.apk --clobber
-          gh release edit v$V --draft=false
   smoke:
     needs: sestav
-    if: github.ref == 'refs/heads/developer'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -104,3 +95,32 @@ jobs:
         with:
           name: Matematikanek-nahledy
           path: screens/*.png
+
+  release:
+    needs: [sestav, smoke, layout]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: Matematikanek-APK
+          path: vystup
+      - name: Publish and verify signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          V=$(tr -d '[:space:]' < VERSION)
+          APK="Matematikanek-$V.apk"
+          if ! gh release view "v$V" >/dev/null 2>&1; then
+            gh release create "v$V" "vystup/$APK" --target "$GITHUB_SHA" --title "Matematikánek $V" --notes-file VYDANI.md --latest
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v$V" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh release view "v$V" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease')" = false
+          gh release download "v$V" --pattern "$APK" --dir "$RUNNER_TEMP/published"
+          cmp "vystup/$APK" "$RUNNER_TEMP/published/$APK"
+          gh release view "v$V" --json url,assets --jq '.url, .assets[].url'
+          sha256sum "vystup/$APK"
