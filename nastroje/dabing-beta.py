@@ -14,7 +14,7 @@ sound.mkdir(exist_ok=True)
 index = assets / 'js/zvuky.js'
 clips = json.loads(index.read_text().split('=', 1)[1].strip().rstrip(';'))
 texts = json.loads(subprocess.check_output([
-    'node', '-p', "JSON.stringify(require('./app/assets/js/data.js').vsechnyZvuky())"
+    'node', '-e', "require('fs').writeFileSync(1,JSON.stringify(require('./app/assets/js/data.js').vsechnyZvuky()))"
 ]))
 voice = 'cs-CZ-VlastaNeural'
 fallback = []

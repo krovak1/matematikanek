@@ -10,7 +10,7 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     index = apk.read('assets/js/zvuky.js').decode()
     mapping = json.loads(index.split('=', 1)[1].strip().rstrip(';'))
     expected = json.loads(subprocess.check_output([
-        'node', '-p', "JSON.stringify(require('./app/assets/js/data.js').vsechnyZvuky())"
+        'node', '-e', "require('fs').writeFileSync(1,JSON.stringify(require('./app/assets/js/data.js').vsechnyZvuky()))"
     ]))
     missing = expected.keys() - mapping.keys()
     if missing:
