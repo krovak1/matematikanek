@@ -145,3 +145,6 @@ body.t6{background:linear-gradient(#0b1f3a 0%,#124e66 50%,#2a9d8f 100%)}
 .hlava .ozub{width:42px;height:42px;font-size:20px}
 .sf{font-style:normal;color:#2b3a5530;text-shadow:none}.sf.on{color:#ffb300;text-shadow:0 2px 0 #c98400}
 .hv{letter-spacing:1px}
+
+/* Beta dashboard */
+.profilebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:12px;background:#fff;color:#234;border-radius:18px;margin:10px;box-shadow:0 3px 12px #1232}.profilebar button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px;background:#e1f4ff;color:#174e77}.tabs{flex-wrap:wrap}.tab{min-width:32px}.t7,.t8,.t9{background:linear-gradient(150deg,#e1f4ff,#eee6ff)}.t7 #ozdoby,.t8 #ozdoby,.t9 #ozdoby{opacity:.25}.tl,.dal,.mz{transition:transform .15s,filter .15s}.tl:active,.dal:active,.mz:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
