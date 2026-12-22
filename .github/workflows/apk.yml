@@ -25,7 +25,7 @@ jobs:
           sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update -qq
           sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 install -y --no-install-recommends espeak-ng
           python3 -m venv "$RUNNER_TEMP/voice"
-          "$RUNNER_TEMP/voice/bin/pip" install 'edge-tts>=7.2.7,<8' imageio-ffmpeg==0.6.0
+          "$RUNNER_TEMP/voice/bin/pip" install edge-tts==7.4.2 imageio-ffmpeg==0.6.0
           ln -s "$("$RUNNER_TEMP/voice/bin/python" -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" "$RUNNER_TEMP/voice/bin/ffmpeg"
           echo "$RUNNER_TEMP/voice/bin" >> "$GITHUB_PATH"
       - name: Czech offline recordings
@@ -49,6 +49,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+          cache-read-only: false
       - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: bash sestav-apk.sh
       - uses: actions/upload-artifact@v4
