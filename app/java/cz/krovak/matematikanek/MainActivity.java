@@ -11,6 +11,29 @@ import android.webkit.WebView;
 /** Okno s aplikací. Nemá oprávnění k internetu, vše se načítá z assets. */
 public class MainActivity extends Activity {
     private WebView web;
+    private String pendingBackup;
+    public class Backup {
+        @android.webkit.JavascriptInterface public void exportData(String data) {
+            runOnUiThread(() -> { pendingBackup=data; android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT); i.setType("application/json"); i.addCategory(android.content.Intent.CATEGORY_OPENABLE); i.putExtra(android.content.Intent.EXTRA_TITLE,"matematikanek-zaloha.json"); startActivityForResult(i,41); });
+        }
+        @android.webkit.JavascriptInterface public void importData() {
+            runOnUiThread(() -> { android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT); i.setType("application/json"); i.addCategory(android.content.Intent.CATEGORY_OPENABLE); startActivityForResult(i,42); });
+        }
+    }
+    @Override protected void onActivityResult(int request,int result,android.content.Intent data) {
+        super.onActivityResult(request,result,data);
+        if(result!=RESULT_OK||data==null||data.getData()==null)return;
+        try {
+            if(request==41 && pendingBackup!=null) {
+                try(java.io.OutputStream out=getContentResolver().openOutputStream(data.getData())) { out.write(pendingBackup.getBytes("UTF-8")); }
+                pendingBackup=null; android.widget.Toast.makeText(this,"Záloha uložena",0).show();
+            } else if(request==42) {
+                java.io.ByteArrayOutputStream buf=new java.io.ByteArrayOutputStream();
+                try(java.io.InputStream in=getContentResolver().openInputStream(data.getData())) { byte[] b=new byte[8192]; int n; while((n=in.read(b))!=-1){if(buf.size()+n>5000000)throw new java.io.IOException("Limit");buf.write(b,0,n);} }
+                web.evaluateJavascript("window.restoreBackup("+org.json.JSONObject.quote(buf.toString("UTF-8"))+")",null);
+            }
+        } catch(Exception e){android.widget.Toast.makeText(this,"Chyba zálohy",1).show();}
+    }
 
     @Override
     protected void onCreate(Bundle b) {
@@ -26,6 +49,13 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
         s.setSupportZoom(false);
+        web.setWebChromeClient(new android.webkit.WebChromeClient());
+        web.setWebViewClient(new android.webkit.WebViewClient(){
+            @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return true;}
+        });
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        web.addJavascriptInterface(new Backup(),"NativeBackup");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
         celaObrazovka();
