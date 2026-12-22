@@ -1,0 +1,178 @@
+/* Matematikánek · Výprava */
+body[class]{
+  --ink:#153654;--pop:#087b78;--edge:#06545c;--sky:#83dafa;--air:#e4faeb;
+  --ridge:#8fcfc8;--hill:#7ac890;--field:#b7df66;--grass:#86c861;
+  color:var(--ink);background:linear-gradient(var(--sky),var(--air) 68%);
+  font-family:ui-rounded,'Nunito','Trebuchet MS',system-ui,sans-serif
+}
+body.t2{--sky:#7ee0d4;--hill:#42ad85;--field:#7ace92;--grass:#409776}
+body.t3{--sky:#ffae7a;--air:#fff4d8;--ridge:#889ccf;--hill:#6989a8;--field:#81c5b4;--grass:#499d99}
+body.t4{--sky:#bab0ff;--air:#ffe5ef;--ridge:#b293d5;--hill:#967abe;--field:#d5a5d4;--grass:#b681ba}
+body.t5,body.t6{--sky:#232655;--air:#6167b8;--ridge:#8372cd;--hill:#7764bc;--field:#524399;--grass:#493593}
+body.t7{--sky:#093e56;--air:#216c78;--ridge:#329390;--hill:#288385;--field:#20616c;--grass:#16475c}
+body.t8{--sky:#312651;--air:#765786;--ridge:#9466a2;--hill:#795192;--field:#593b78;--grass:#432c60}
+body.t9{--sky:#132849;--air:#365892;--ridge:#5781ad;--hill:#486690;--field:#354e79;--grass:#203961}
+#svet,.panorama{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.panorama{max-height:1050px;top:auto}
+.symbol{width:24px;height:24px;flex:none;vertical-align:middle}
+button{touch-action:manipulation;transition:transform .14s,filter .14s}
+button:active{transform:translateY(3px);filter:brightness(.93)}
+button:focus-visible{outline:4px solid #ffab1b;outline-offset:3px}
+h1{font-size:clamp(21px,5.6vw,32px);line-height:1.16;letter-spacing:-.7px;margin:0;font-weight:950}
+.med{overflow:visible}
+.wave,.head,.clouds{transform-box:fill-box;transform-origin:20% 90%;animation:wave 3.8s ease-in-out infinite}
+.head{transform-origin:50% 95%;animation:tilt 5s ease-in-out infinite}
+.clouds{animation:sail 24s ease-in-out alternate infinite}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(17deg)}75%,95%{transform:rotate(-8deg)}}
+@keyframes tilt{50%{transform:rotate(-4deg) translateY(-2px)}}
+@keyframes sail{to{transform:translateX(32px)}}
+.welcome{margin:auto;flex:none;width:min(100%,520px);padding:24px 18px 34px;text-align:center;color:#143654}
+.brand{font-size:clamp(32px,9vw,52px);font-weight:1000;letter-spacing:-1.9px;line-height:1.2;color:#144677;text-shadow:0 3px #fff,0 5px #17578424}
+.brand span{color:#d95523}
+.hello{display:flex;align-items:center;justify-content:center;gap:14px;margin:1vh 0 -18px}
+.mainBear{width:clamp(112px,23vh,224px);height:auto;overflow:hidden}
+.hello span{font-size:42px;color:white;transform:rotate(14deg);text-shadow:0 3px 0 #167aaa47}
+.hello span:last-child{transform:rotate(-14deg);color:#ffb319;text-shadow:0 3px 0 #fff}
+.paper,.stred,.okno{background:#fffdf5;border-radius:32px;box-shadow:0 7px 0 #dfdfca,0 16px 34px #163c5829}
+.paper{position:relative;padding:clamp(15px,4vw,27px);animation:vstup .4s ease-out}
+.paper h1{margin:3px 0 20px}
+.grades.mozn{grid-template-columns:repeat(3,1fr);gap:16px 12px}
+.grades button{border-radius:19px;color:white;display:flex;align-items:center;justify-content:center;flex-direction:column;height:clamp(66px,11vh,104px);background:var(--c);box-shadow:0 5px var(--e),inset 0 3px #ffffff38;text-shadow:0 2px #0002}
+.grades b{font-size:clamp(28px,5vh,43px);line-height:1.05;font-weight:950;margin-left:6px}
+.grades small{font-size:14px;font-weight:750}
+.g1{--c:#119675;--e:#086853}.g2{--c:#1686ce;--e:#0c5d98}.g3{--c:#ef752a;--e:#bc4618}
+.g4{--c:#9062d4;--e:#63369d}.g5{--c:#e25372;--e:#b12b53}.g6{--c:#0993a8;--e:#046477}
+.g7{--c:#2c748a;--e:#164e64}.g8{--c:#6955ad;--e:#402d85}.g9{--c:#3a5996;--e:#1f3870}
+.welcome>.tl{margin-top:20px}
+.atlas{height:100%;display:flex;flex-direction:column;flex:none}
+.top,.dock{display:flex;align-items:center;justify-content:space-between;background:#fffef8;flex:none;box-shadow:0 3px 14px #14365418;z-index:2}
+.top{padding:9px max(12px,calc(50% - 340px));gap:10px}
+.grade,.points,.quests button,.island,.rep{display:flex;justify-content:center;align-items:center;gap:6px}
+.grade,.points{font-size:16px;font-weight:900;min-height:44px;background:#dff3f3;border-radius:16px;color:#0a666c;padding:0 12px}
+.grade .symbol{width:18px}
+.child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.points{background:#fff0bf;color:#894309}
+.points .symbol{color:#ffb500;stroke:#e68a06}
+.journey{overflow-y:auto;flex:1;min-height:0;padding:16px 14px 40px;overscroll-behavior:contain}
+.banner{display:flex;align-items:center;justify-content:center;margin:0 auto 10px;gap:10px;max-width:530px}
+.banner h1{margin-bottom:10px}
+.banner>div{flex:1;max-width:340px}
+.guide{width:30%;height:auto;max-width:132px;overflow:hidden;border-radius:40%}
+.meter{height:11px;background:#193b5726;border-radius:12px;overflow:hidden;margin:6px 0}
+.meter>div{height:100%;border-radius:inherit;background:#0e8879}
+.banner small,.stat small{font-size:14px;font-weight:700}
+.quests{display:flex;justify-content:center;gap:10px;max-width:480px;margin:auto;flex-wrap:wrap}
+.quests button{background:#fffdf4;font-size:16px;box-shadow:0 4px #cbd9d0;border-radius:16px;flex:1;padding:12px 6px;min-height:50px}
+.quests button:first-child{background:#ffcf48;color:#633703;box-shadow:0 4px #e8971f;flex:1.2}
+.quests .continue{flex-basis:100%;background:var(--pop);color:white;box-shadow:0 4px var(--edge)}
+#app .mapa{max-width:430px;margin:16px auto 0;padding:0;gap:0;display:block;text-align:center}
+.stop{position:relative;height:116px}
+.stop button{position:relative;display:flex;align-items:center;justify-content:flex-start;background:none;padding:0;width:100%;height:100%;text-align:left;z-index:1}
+.even button{flex-direction:row-reverse;text-align:right}
+.road{position:absolute;top:50%;left:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.even .road{transform:scaleX(-1)}
+.road path{stroke:#f6cb86;stroke-width:24px;fill:none}
+.road path+path{stroke:#fffae5;stroke-dasharray:6 12;stroke-width:5px;stroke-linecap:round}
+.island{width:76px;height:72px;margin:0 calc(18.666% - 38px);background:#fff8df;border:5px solid white;box-shadow:0 6px #b48b53,0 10px 0 #18385225;border-radius:50%;font-size:34px;flex:none}
+.here .island{background:#ffd248;box-shadow:0 6px #ce791a,0 0 0 7px #ffffff85,0 10px 22px #172a534d}
+.closed .island{background:#e2eceb;color:#506778;box-shadow:0 6px #8aa6a9,0 10px 0 #18385225}
+.island .symbol{width:28px;height:28px}
+.place{background:#fffdf7;box-shadow:0 4px 0 #28426429;border-radius:18px;padding:10px 15px;font-size:clamp(16px,4.6vw,20px);line-height:1.1;max-width:61%;overflow-wrap:anywhere}
+.place small{display:block;color:#07695e;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px}
+.ticks{display:flex;gap:5px;justify-content:center}
+.place .ticks{margin-top:7px;justify-content:flex-start}
+.even .ticks{justify-content:flex-end}
+.ticks i{width:13px;height:6px;border-radius:8px;background:#dae4e7}
+.ticks i.lit{background:#f6ad12}
+.dock{justify-content:center;border-radius:24px 24px 0 0;padding:6px 4px 8px;box-shadow:0 -4px 14px #21385618}
+.dock button{flex:1;max-width:150px;display:flex;align-items:center;flex-direction:column;gap:4px;background:none;border-radius:17px;font-size:13px;padding:7px 0;color:#51687b}
+.dock button:first-child{background:#dcf6e8;color:#046d61}
+.senior .banner,.t5 .banner,.senior .brand,.t5 .brand{color:white;text-shadow:none}
+.senior .meter,.t5 .banner .meter{background:#ffffff55}
+.senior .banner .meter>div,.t5 .banner .meter>div{background:#76e7c7}
+.senior .banner{margin:12px auto 22px;text-align:center}
+.senior .road,.senior .ot .med,.senior .stred>.med.vel,.senior .pata .med{display:none}
+.senior .stop{height:auto;margin-bottom:10px}
+.senior .stop button{background:#fff;border-radius:16px;flex-direction:row;text-align:left;padding:13px;gap:12px}
+.senior .stop.here button{background:#d6fff1}
+.senior .island{width:46px;height:46px;margin:0;border:0;background:#e6eff8;font-size:20px}
+.senior .place,.senior .island{box-shadow:none}
+.senior .place{background:none;padding:0;max-width:78%}
+.senior .ticks{justify-content:flex-start}
+.senior .island .symbol{width:19px}
+/* Učebnice, cvičení a rodičovská část */
+#app>.stred{width:min(94%,690px);padding:22px 14px;flex:none;margin:auto;gap:15px;justify-content:flex-start;font-size:21px;border:1px solid white}
+#app>.stred:before,#app>.stred:after{content:'';position:absolute}
+#app>.stred>.med{border-radius:50%;overflow:hidden;background:#d7f4ed}
+#app>.stred>.med.obr{animation:houpej 4s infinite}
+.titul{color:var(--ink);font-size:clamp(23px,5vw,32px);overflow-wrap:anywhere;max-width:100%}
+.tl,.dal{font-size:18px;border-radius:16px;min-height:48px;padding:12px 19px;text-shadow:none}
+.tl{background:#e5f1f5;box-shadow:0 4px #cbdde4}
+.dal,.pata.bad .dal{background:var(--pop);box-shadow:0 5px var(--edge)}
+.dal:after{display:none}
+.settings .tl,.album>.tl{width:min(100%,440px)}
+.settings [data-a=reset]{color:#a93526;background:#fff0eb;box-shadow:0 4px #eecac0}
+.stat,.alrad{background:#e7f3f5;border-radius:18px;padding:16px;width:100%;font-size:18px}
+.stat{text-align:left}
+.diploma{display:flex;flex-direction:column;align-items:center;gap:6px;border:4px double #c4882e;border-radius:12px;background:#fff5cb;color:#864514;padding:15px;margin-bottom:12px;overflow-wrap:anywhere}
+.diploma .symbol{width:44px;height:44px}
+.ov{background:#11294888;padding:14px}
+.okno{width:min(100%,390px);max-width:100%;max-height:92vh;overflow:auto;font-size:22px}
+.lh{width:min(100%,700px);margin:0 auto;flex:none}
+.lh small{font-size:15px;border-radius:24px;padding:9px 12px;background:white}
+.x{background:white;color:var(--ink)}
+.pruh{height:16px}
+.pruh div{background:#0fa789}
+.telo{flex:1 0 auto;min-height:auto;gap:20px;padding:12px 14px 28px}
+.ot{gap:4px}
+.ot .med{border-radius:40%;overflow:hidden}
+.bubl,.vizual{background:#fffef9;box-shadow:0 5px #204a5a21;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.bubl{font-size:clamp(18px,4.7vmin,27px);padding:14px;gap:8px}
+.bubl>span{min-width:0}
+.rep{background:#d7f1f5;color:#14607d;box-shadow:0 3px #abd7df;width:44px;height:44px}
+.mozn{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.mozn .mz{border-radius:20px;min-width:0;min-height:72px;font-size:clamp(22px,6.6vmin,38px);overflow-wrap:anywhere;border-bottom-width:5px}
+.pata:not(:empty){position:sticky;bottom:0;z-index:3;border-radius:24px 24px 0 0;border:0;display:flex;flex-wrap:wrap;justify-content:center;flex:none;gap:10px;font-size:20px;min-height:88px;padding:14px 16px 18px;max-height:50vh;overflow:auto}
+.pata .med{width:58px;height:58px;border-radius:45%;overflow:hidden}
+.pata .txt{min-width:min(100%,170px);max-width:540px}
+.pata.ok{background:#defbe4;color:#116453}
+.pata.bad{background:#fff1cf;color:#924420}
+.pata .tip{font-size:15px}
+.keypad{margin:0 auto}
+.keypad output{border:3px solid #7998b6}
+.tecky i{background:#bfd4df}
+@media(min-width:720px) and (min-height:600px){
+  .journey{padding-top:26px}
+  .stop{height:132px}
+  .paper{padding:30px}
+  .welcome{width:530px}
+}
+@media(max-width:365px){
+  .quests button{font-size:14px}
+  .quests .symbol{width:20px}
+  .grade,.points{font-size:14px;padding:0 8px}
+  .grades.mozn{gap:14px 9px}
+  .paper{padding:16px 13px 20px}
+  .island{width:64px;height:61px;margin:0 calc(18.666% - 32px)}
+  .pata .med{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .welcome{display:grid;grid-template-columns:36% 64%;width:min(100%,760px);align-items:end;padding:12px;gap:0}
+  .brand{font-size:clamp(22px,4.2vw,32px)}
+  .hello{grid-column:1;align-self:start;margin:5px auto;gap:0}
+  .mainBear{border-radius:35%;width:122px}
+  .hello span{font-size:22px}
+  .paper{grid-column:2;grid-row:1/3;padding:14px}
+  .paper h1{font-size:21px;margin:0 0 12px}
+  .grades button{height:clamp(56px,17vh,76px)}
+  .grades.mozn{gap:11px}
+  .grades b{font-size:24px}
+  .top,.dock{padding:3px 6px}
+  .dock button{flex-direction:row;justify-content:center;min-height:44px}
+  .banner .guide,.ot .med,.stred>.med.vel{display:none}
+  .banner{justify-content:center;text-align:center}
+  .lh{padding:6px}
+  .telo{gap:10px;padding-top:0}
+  .mozn .mz{min-height:56px}
+  .pata:not(:empty){padding:8px;min-height:72px}
+}

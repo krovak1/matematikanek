@@ -8,7 +8,7 @@ const context=vm.createContext({
   NativeBackup:{exportData(raw){exported=raw;}},confirm:()=>confirmed,alert(){},window:null
 });
 context.window=context;
-for(const f of ['data','app'])vm.runInContext(fs.readFileSync('app/assets/js/'+f+'.js','utf8'),context);
+for(const f of ['data','krajina','app'])vm.runInContext(fs.readFileSync('app/assets/js/'+f+'.js','utf8'),context);
 const restore=profiles=>context.restoreBackup(JSON.stringify({version:1,format:'matematikanek',profiles}));
 const data={s:{a1:4},v:{a1:1},tr:1,stats:{a1:{total:8,correct:6}},st:{d:'2026-12-22',n:3}};
 const input={active:'1',items:{'1':{name:'Ema',data},'2':{name:'Jan',data:{s:{},v:{},tr:7}}}};

@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const el={getContext:()=>({}),addEventListener(){},innerHTML:'',scrollTop:0};
 const context=vm.createContext({console,localStorage:{getItem:()=>null,setItem(){}},document:{getElementById:()=>el,body:{},addEventListener(){}},speechSynthesis:{cancel(){},speak(){}},SpeechSynthesisUtterance:function(){},window:null});
 context.window=context;
-for(const f of ['data.js','app.js'])vm.runInContext(fs.readFileSync('app/assets/js/'+f,'utf8'),context,{filename:f});
+for(const f of ['data.js','krajina.js','app.js'])vm.runInContext(fs.readFileSync('app/assets/js/'+f,'utf8'),context,{filename:f});
 const bank=require('../app/assets/js/data.js').vsechnyZvuky();
 const t=context.__t;
 assert.equal(t.ex([-250000]).join(' '),'minus dvě stě padesát tisíc');
