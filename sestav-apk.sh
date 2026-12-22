@@ -3,11 +3,11 @@
 # sudo apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java default-jdk-headless
 set -euo pipefail
 cd $(dirname $0)
-V=$(tr -d '[:space:]' < VERSION); KOD=30503 # beta version name is independent of Android upgrade code
+V=$(tr -d '[:space:]' < VERSION); if [[ "$V" == 2.0.0-beta.* ]]; then KOD=$((30502+${V##*.})); else IFS=. read -r a b c <<< "$V"; KOD=$((a*10000+b*100+c)); fi
 JAR=/usr/lib/android-sdk/platforms/android-23/android.jar
 [ -f klic/matematikanek.jks ] && [ -f klic/heslo.txt ] || { echo 'Chybi klic/matematikanek.jks a klic/heslo.txt'; exit 1; }
 rm -rf tmp; mkdir -p tmp/tridy vystup
-javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath $JAR -d tmp/tridy $(find app/java -name '*.java')
+javac -nowarn -source 7 -target 7 -encoding UTF-8 -bootclasspath $JAR -d tmp/tridy $(find app/java -name '*.java')
 test -f tmp/tridy/cz/krovak/matematikanek/MainActivity.class
 dalvik-exchange --dex --output=tmp/classes.dex tmp/tridy
 aapt package -f -M app/AndroidManifest.xml -S app/res -A app/assets -I $JAR --min-sdk-version 24 --target-sdk-version 34 --version-code $KOD --version-name $V -0 mp3 -F tmp/a.apk
