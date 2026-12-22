@@ -15,12 +15,13 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     missing = expected.keys() - mapping.keys()
     if missing:
         sys.exit(f'Missing {len(missing)} clips. Run python3 nastroje/dabing-beta.py')
+    recordings = {}
     for key in expected:
-        data = apk.read('assets/zvuk/' + mapping[key] + '.mp3')
+        recordings[key] = data = apk.read('assets/zvuk/' + mapping[key] + '.mp3')
         if len(data) < 1000 or not data.startswith((b'ID3', b'\xff\xfb', b'\xff\xf3', b'\xff\xf2')):
             sys.exit('Bad MP3 ' + key)
     def decode(key):
-        audio = apk.read('assets/zvuk/' + mapping[key] + '.mp3')
+        audio = recordings[key]
         result = subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-f', 'mp3', '-i', 'pipe:0',
                                  '-ar', '8000', '-ac', '1', '-f', 's16le', 'pipe:1'],
                                 input=audio, capture_output=True, timeout=15)
