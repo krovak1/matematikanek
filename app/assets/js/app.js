@@ -278,21 +278,31 @@ f8:function(d){return Math.random()<0.5?G.desn():G.desodc();},
 f9:function(d){return G.poradi([2,3,4]);},
 f10:function(d){return G.slovni(5,d);}
 };
+function advanced(q,a){return {key:q,s:[q],q:q,o:nOpts(a,true)};}
+GEN.g1=function(d){var a=R(2,8),b=R(2,9),k=R(2,4+d+BOOST);return advanced(a+':'+b+' = '+a*k+':?',b*k);};
+GEN.g2=function(d){var a=R(2,20)*10,p=R(1,9)*10;return advanced(p+' % z '+a,a*p/100);};
+GEN.g3=function(d){var a=R(2,20),b=R(2,10+d+BOOST);return advanced('Jeden sešit stojí '+a+' Kč. Kolik Kč stojí '+b+' sešitů?',a*b);};
+GEN.h1=function(d){var a=R(2,12+d+BOOST);return advanced('√'+a*a,a);};
+GEN.h2=function(d){var k=R(1,3+d+BOOST);return advanced('Odvěsny mají '+3*k+' a '+4*k+' cm. Jak dlouhá je přepona v cm?',5*k);};
+GEN.h3=function(d){var x=R(-5-d,10+d),a=R(2,8),b=R(1,12);return advanced(a+'x + '+b+' = '+(a*x+b)+'. Urči x.',x);};
+GEN.i1=function(d){var a=R(2,8),b=R(-5,9),x=R(-5,10+d);return advanced('y = '+a+'x '+(b<0?'− '+(-b):'+ '+b)+', x = '+x+'. Urči y.',a*x+b);};
+GEN.i2=function(d){var x=R(1,12+d),y=R(1,12+d);return advanced('x + y = '+(x+y)+', x − y = '+(x-y)+'. Urči x.',x);};
+GEN.i3=function(d){var a=R(1,9);return advanced('V sáčku je '+a+' červených a '+(10-a)+' modrých kuliček. Pravděpodobnost červené v %?',a*10);};
 /* ---------- obrazovky ---------- */
 var L=null,GB=null;
 var OZD={1:['🦋','🌼','🐝','🌸'],2:['🍃','🍄','🐞','🌿'],3:['🎈','🪁','⭐','🧸'],4:['🫧','✨','🔮','🦄'],5:['✨','⭐','🌟','☄️'],6:['🌟','🪐','✨','🚀']},ozdT=0;
-function ozdoby(){var tr=save.tr||1;if(!document.createElement||ozdT==tr)return;ozdT=tr;var el=document.getElementById('ozdoby');if(!el){el=document.createElement('div');el.id='ozdoby';document.body.appendChild(el);}var h='',e=OZD[tr],i;for(i=0;i<12;i++)h+=`<span style='left:${R(2,96)}%;font-size:${R(22,40)}px;animation-duration:${R(14,30)}s;animation-delay:-${R(0,28)}s;--dx:${R(-60,60)}px;--r:${R(-40,40)}deg'>${pick(e)}</span>`;el.innerHTML=h;}
+function ozdoby(){var tr=save.tr||1;if(!document.createElement||ozdT==tr)return;ozdT=tr;var el=document.getElementById('ozdoby');if(!el){el=document.createElement('div');el.id='ozdoby';document.body.appendChild(el);}var h='',e=OZD[tr]||OZD[6],i;for(i=0;i<12;i++)h+=`<span style='left:${R(2,96)}%;font-size:${R(22,40)}px;animation-duration:${R(14,30)}s;animation-delay:-${R(0,28)}s;--dx:${R(-60,60)}px;--r:${R(-40,40)}deg'>${pick(e)}</span>`;el.innerHTML=h;}
 function ring(s){var h='<svg class="ring" viewBox="0 0 124 124">',k;for(k=0;k<5;k++){var a0=(-90+k*72+5)*Math.PI/180,a1=(-90+k*72+67)*Math.PI/180,r=56,x0=62+r*Math.cos(a0),y0=62+r*Math.sin(a0),x1=62+r*Math.cos(a1),y1=62+r*Math.sin(a1);h+='<path class="'+(k<s?'on':'')+'" d="M'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+r+','+r+' 0 0,1 '+x1.toFixed(1)+','+y1.toFixed(1)+'"/>';}return h+'</svg>';}
 function tema(){document.body.className='t'+(save.tr||1);ozdoby();}
 function domu(){stopAudio();L=null;tema();if(!save.tr){return vyberTridy();}
 var T=TRIDY[save.tr-1],tot=0;VSE.forEach(function(u){tot+=hv(u.id);});tot+=save.bonus||0;
 var jednotky=VSE.filter(function(u){return u.tr==save.tr;}),ted=-1;for(var j=0;j<jednotky.length;j++){if((j==0||hv(jednotky[j-1].id)>=1)&&hv(jednotky[j].id)<5){ted=j;break;}}
-var h=`<div class='hlava'>${medved('v','mini')}<div class='logo'>Matematikánek</div>${serie()?`<div class='body ser'>🔥 ${serie()}</div>`:''}<div class='body'>⭐ ${tot}</div><button class='ozub' data-a='kniha'>📚</button><button class='ozub' data-a='album'>🏆</button><button class='ozub' data-a='rodic'>⚙️</button></div><div class='tabs'>${TRIDY.map(function(t){return `<button class='tab${t.n==save.tr?' on':''}' data-a='tr' data-k='${t.n}'>${t.n}.</button>`;}).join('')}</div><button class='vyz${save.vd==dnes()?' hot':''}' data-a='${save.vd==dnes()?'zamek':'vyzva'}'>🎁 Denní výzva ${save.vd==dnes()?'✔':''}</button><div class='mapa'><div class='sv'>${T.tema} · ${T.t}</div>`;
+var h=`<div class='hlava'>${medved('v','mini')}<div class='logo'>Matematikánek</div>${serie()?`<div class='body ser'>🔥 ${serie()}</div>`:''}<div class='body'>⭐ ${tot}</div><button class='ozub' data-a='kniha'>📚</button><button class='ozub' data-a='album'>🏆</button><button class='ozub' data-a='rodic'>⚙️</button></div><div class='tabs'>${TRIDY.map(function(t){return `<button class='tab${t.n==save.tr?' on':''}' data-a='tr' data-k='${t.n}'>${t.n}.</button>`;}).join('')}</div><button class='vyz${save.vd==dnes()?' hot':''}' data-a='${save.vd==dnes()?'zamek':'vyzva'}'>🎁 Denní výzva ${save.vd==dnes()?'✔':''}</button><div class='profilebar'>👤 ${esc(profiles.items[profiles.active].name)} <button data-a='adaptive'>🎯 Procvičit slabiny</button>${save.pending?"<button data-a='resume'>▶ Pokračovat</button>":''}</div><div class='mapa'><div class='sv'>${T.tema} · ${T.t}</div>`;
 jednotky.forEach(function(u,i){var o=i==0||hv(jednotky[i-1].id)>=1,s=hv(u.id),off=Math.round(Math.sin(i*1.1)*70),gi=VSE.indexOf(u);
 h+=`<div class='uzel' style='transform:translateX(${off}px)'>${i==ted?`<div class='stbub'>START</div>`:''}<button class='kruh${o?'':' zam'}${s>=5?' zlato':''}${i==ted?' ted':''}' style='background:${o?u.c:'#b0bec5'}' data-a='${o?'otevri':'zamek'}' data-k='${gi}'>${o?u.i+ring(s):'🔒'}</button><div class='nazev'>${u.n}</div><div class='hv'>${[0,1,2,3,4].map(function(k){return `<i class='sf${k<s?' on':''}'>★</i>`;}).join('')}</div></div>`;});
 if(jednotky.some(function(u){return hv(u.id)>=1;}))h+=`<div class='uzel'><button class='kruh' style='background:#6c5ce7' data-a='mix'>🎲</button><div class='nazev'>Mix</div></div>`;
 A.innerHTML=h+'</div>';A.scrollTop=0;}
-function vyberTridy(){tema();A.innerHTML=`<div class='stred'>${medved('v','obr')}<div class='titul'>Do jaké třídy chodíš?</div><div class='mozn'>${[1,2,3,4,5,6].map(function(n){return `<button class='mz c${n%4}' data-a='tr' data-k='${n}'>${n}. třída</button>`;}).join('')}</div></div>`;hraj(['Do jaké třídy chodíš?']);}
+function vyberTridy(){tema();A.innerHTML=`<div class='stred'>${medved('v','obr')}<div class='titul'>Do jaké třídy chodíš?</div><div class='mozn'>${[1,2,3,4,5,6,7,8,9].map(function(n){return `<button class='mz c${n%4}' data-a='tr' data-k='${n}'>${n}. třída</button>`;}).join('')}</div></div>`;hraj(['Do jaké třídy chodíš?']);}
 function otevri(i){var u=VSE[i];ov(`<div>${u.i} ${u.n}</div><button class='tl' data-a='uceb' data-k='${i}'>📖 Učebnice</button><button class='dal' data-a='start' data-k='${i}'>▶ Cvičit</button><button class='tl' data-a='zustan'>Zpět</button>`);}
 var TB=null,TVARY=['kruh','čtverec','obdélník','trojúhelník','pětiúhelník','šestiúhelník'];
 function strany(i){var t=VSE[i].uc;return [{t:t[0]},{ex:1},{t:t[1]},{t:t[2]}];}
@@ -315,8 +325,8 @@ while(q.length<10){var t2=mk(GEN[u.id](dd));t2.u=i;q.push(t2);}
 BOOST=0;
 L={i:i,d:d,q:q,hot:0,n:q.length,mist:0,zam:false,t:null,p:0};lekce();}
 function mix(vyz){var pool=VSE.filter(function(u){return (vyz||u.tr==save.tr)&&hv(u.id)>=1;});if(!pool.length){pool=VSE.filter(function(u){return u.tr==save.tr;}).slice(0,1);}
-var q=[],seen={},g=0;while(q.length<10&&g++<300){var u=pick(pool),dm=Math.min(4,hv(u.id)-1);BOOST=Math.max(0,dm-2);var t=mk(GEN[u.id](Math.min(2,dm)));t.u=VSE.indexOf(u);if(!seen[t.key]){seen[t.key]=1;q.push(t);}}
-while(q.length<10){var u2=pick(pool),dm2=Math.min(4,hv(u2.id)-1);BOOST=Math.max(0,dm2-2);var t2=mk(GEN[u2.id](Math.min(2,dm2)));t2.u=VSE.indexOf(u2);q.push(t2);}
+var q=[],seen={},g=0;while(q.length<10&&g++<300){var u=pick(pool),dm=Math.max(0,Math.min(4,hv(u.id)-1));BOOST=Math.max(0,dm-2);var t=mk(GEN[u.id](Math.min(2,dm)));t.u=VSE.indexOf(u);if(!seen[t.key]){seen[t.key]=1;q.push(t);}}
+while(q.length<10){var u2=pick(pool),dm2=Math.max(0,Math.min(4,hv(u2.id)-1));BOOST=Math.max(0,dm2-2);var t2=mk(GEN[u2.id](Math.min(2,dm2)));t2.u=VSE.indexOf(u2);q.push(t2);}
 BOOST=0;L={i:-1,mix:1,vyz:vyz?1:0,d:0,q:q,hot:0,n:q.length,mist:0,zam:false,t:null,p:0};lekce();}
 function rec(force){hraj(ex(L.t.s),force);}
 function lekce(){save.pending=L;uloz();var t=L.q[0];L.t=t;L.zam=false;L.p=0;
@@ -326,7 +336,7 @@ function vyber(k){if(L.zam)return;L.zam=true;var t=L.t,ok=t.o[k].ok,b=A.querySel
 b[k].className+=ok?' dobre':' spatne';if(!ok){t.o.forEach(function(o,j){if(o.ok)b[j].className+=' dobre';});}
 var p=document.getElementById('pata');p.className='pata '+(ok?'ok':'bad');L.q.shift();save.stats=save.stats||{};var sid=VSE[t.u].id,stat=save.stats[sid]||(save.stats[sid]={total:0,correct:0});stat.total++;if(ok)stat.correct++;
 if(ok){L.hot++;ton(660,0.12);ton(880,0.2,0.12);var rc=b[k].getBoundingClientRect?b[k].getBoundingClientRect():null;konfety(30,rc?rc.left+rc.width/2:0,rc?rc.top+rc.height/2:0);var c=pick(CHVALA);p.innerHTML=`${medved('j','mala')}<span class='txt'>${c}</span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([c]);}
-else{L.mist++;L.q.push(t);ton(220,0.3,0,'triangle');var nv=V('nevadi'),tip=(t.u>=0&&VSE[t.u])?VSE[t.u].uc[2]:'';p.innerHTML=`${medved('s','mala')}<span class='txt'>${nv}<small class='tip'>💡 ${tip}</small></span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([nv]);}}
+else{L.mist++;L.q.push(t);ton(220,0.3,0,'triangle');var nv=V('nevadi'),tip=(t.u>=0&&VSE[t.u])?VSE[t.u].uc[2]:'';p.innerHTML=`${medved('s','mala')}<span class='txt'>${nv}<small class='tip'>💡 ${tip}</small></span><button class='dal' data-a='dal'>Pokračuj</button>`;hraj([nv]);}save.pending=L.q.length?L:null;uloz();}
 function dal(){save.pending=L.q.length?L:null;uloz();if(L.q.length==0)vysl();else lekce();}
 function vysl(){save.pending=null;uloz();var pass=L.mist<=2,nova=false;
 if(pass)zapisSerii();
@@ -352,6 +362,8 @@ else if(a=='uceb'){TB=null;uceb(k,0);}
 else if(a=='tbp')uceb(TB.i,k);
 else if(a=='kniha')kniha();
 else if(a=='album')album();
+else if(a=='resume'){if(save.pending&&save.pending.q.length){L=save.pending;lekce();}}
+else if(a=='adaptive'){var pool=VSE.filter(function(u){return u.tr==save.tr&&(save.v[u.id]||hv(u.id));});if(!pool.length)pool=VSE.filter(function(u){return u.tr==save.tr;}).slice(0,1);pool.sort(function(a,b){function score(u){var t=save.stats&&save.stats[u.id];return t?t.correct/t.total:0.5;}return score(a)-score(b);});var q=[];for(var j=0;j<10;j++){var u=pool[j%Math.min(3,pool.length)],t=mk(GEN[u.id](Math.min(2,hv(u.id))));t.u=VSE.indexOf(u);q.push(t);}L={i:-1,mix:1,d:0,q:q,hot:0,n:q.length,mist:0,zam:false,t:null,p:0};lekce();}
 else if(a=='mix')mix(0);
 else if(a=='vyzva')mix(1);
 else if(a=='slyst')tbSay();
