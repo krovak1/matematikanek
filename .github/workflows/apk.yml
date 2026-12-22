@@ -1,7 +1,7 @@
 name: APK
 on:
   push:
-    branches: [main]
+    branches: [main, developer]
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,18 +16,27 @@ jobs:
       HESLO: ${{ secrets.MATEMATIKANEK_HESLO }}
     steps:
       - uses: actions/checkout@v5
+      - name: JavaScript syntax
+        run: |
+          node --check app/assets/js/app.js
+          node --check app/assets/js/data.js
       - name: Podpisovy klic
         id: klic
         run: |
-          if [ -z $KLIC ] || [ -z $HESLO ]; then echo ::warning::Chybi Secrets MATEMATIKANEK_KLIC a MATEMATIKANEK_HESLO, APK se nesestavi.; exit 0; fi
+          if [ -z "$KLIC" ] || [ -z "$HESLO" ]; then echo ::warning::Chybi Secrets MATEMATIKANEK_KLIC a MATEMATIKANEK_HESLO, APK se nesestavi.; exit 0; fi
           bash nastroje/klic-z-githubu.sh
           echo mam=ano >> $GITHUB_OUTPUT
       - if: steps.klic.outputs.mam == 'ano'
         run: sudo apt-get update && sudo apt-get install -y aapt apksigner zipalign dalvik-exchange libandroid-23-java default-jdk-headless
       - if: steps.klic.outputs.mam == 'ano'
         run: bash sestav-apk.sh
-      - name: Vydani
+      - uses: actions/upload-artifact@v4
         if: steps.klic.outputs.mam == 'ano'
+        with:
+          name: Matematikanek-APK
+          path: vystup/*.apk
+      - name: Vydani
+        if: steps.klic.outputs.mam == 'ano' && github.ref == 'refs/heads/main'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           V=$(tr -d '[:space:]' < VERSION)
