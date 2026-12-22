@@ -288,6 +288,17 @@ GEN.h3=function(d){var x=R(-5-d,10+d),a=R(2,8),b=R(1,12);return advanced(a+'x + 
 GEN.i1=function(d){var a=R(2,8),b=R(-5,9),x=R(-5,10+d);return advanced('y = '+a+'x '+(b<0?'− '+(-b):'+ '+b)+', x = '+x+'. Urči y.',a*x+b);};
 GEN.i2=function(d){var x=R(1,12+d),y=R(1,12+d);return advanced('x + y = '+(x+y)+', x − y = '+(x-y)+'. Urči x.',x);};
 GEN.i3=function(d){var a=R(1,9);return advanced('V sáčku je '+a+' červených a '+(10-a)+' modrých kuliček. Pravděpodobnost červené v %?',a*10);};
+GEN.g4=function(d){var n=R(5,15+d),a=R(1,n-2),b=R(1,n-a);return advanced(a+'/'+n+' + '+b+'/'+n+' = ?/'+n,a+b);};
+GEN.g5=function(d){var a=R(2,8),b=R(2,5),h=R(2,8);return advanced(a+' pracovníků pracuje '+b*h+' hodin. Za kolik hodin práci zvládne '+a*b+' stejně výkonných pracovníků?',h);};
+GEN.g6=function(d){var a=R(1,15),b=R(1,5);return advanced('Měřítko 1 : '+b*100000+'. Kolik km odpovídá '+a+' cm?',a*b);};
+GEN.h4=function(d){var a=R(2,6),x=R(-5,8),b=R(1,9);return advanced(a+'x² + '+b+', x = '+x,a*x*x+b);};
+GEN.h5=function(d){var r=R(2,12);return advanced('Obsah kruhu s poloměrem '+r+' cm je ? × π cm².',r*r);};
+GEN.h6=function(d){var r=R(2,9),h=R(2,10);return advanced('Válec: r = '+r+' cm, výška '+h+' cm. Objem je ? × π cm³.',r*r*h);};
+GEN.i4=function(d){var a=R(2,10),k=R(2,5);return advanced('Strana měří '+a+' cm. Zvětši ji v poměru '+k+':1. Nová délka v cm?',a*k);};
+GEN.i5=function(d){var a=R(2,9),h=3*R(1,8);return advanced('Jehlan: čtvercová podstava '+a+' cm, výška '+h+' cm. Objem v cm³?',a*a*h/3);};
+GEN.i6=function(d){var a=Array.from({length:5},function(){return R(1,30);});return advanced('Medián: '+a.join(', '),a.slice().sort(function(x,y){return x-y;})[2]);};
+function numeric(t){return t.u>=0&&VSE[t.u].tr>=7&&t.o.every(function(o){return /^[-−]?\d+$/.test(o.h);});}
+function keypad(){return "<div class='keypad'><output id='answer' aria-live='polite'></output><div class='keys'>"+['7','8','9','4','5','6','1','2','3','−','0','⌫'].map(function(k){return "<button data-a='key' data-key='"+k+"'>"+k+"</button>";}).join('')+"</div><button class='dal' data-a='submitnum'>Zkontrolovat</button><button class='tl' data-a='showchoices'>Zobrazit možnosti</button></div>";}
 /* ---------- obrazovky ---------- */
 var L=null,GB=null;
 var OZD={1:['🦋','🌼','🐝','🌸'],2:['🍃','🍄','🐞','🌿'],3:['🎈','🪁','⭐','🧸'],4:['🫧','✨','🔮','🦄'],5:['✨','⭐','🌟','☄️'],6:['🌟','🪐','✨','🚀']},ozdT=0;
@@ -330,7 +341,7 @@ while(q.length<10){var u2=pick(pool),dm2=Math.max(0,Math.min(4,hv(u2.id)-1));BOO
 BOOST=0;L={i:-1,mix:1,vyz:vyz?1:0,d:0,q:q,hot:0,n:q.length,mist:0,zam:false,t:null,p:0};lekce();}
 function rec(force){hraj(ex(L.t.s),force);}
 function lekce(){save.pending=L;uloz();var t=L.q[0];L.t=t;L.zam=false;L.p=0;
-A.innerHTML=`<div class='lh'><button class='x' data-a='konec'>✕</button><div class='pruh'><div style='width:${Math.max(4,L.hot/L.n*100)}%'></div></div></div><div class='telo'><div class='ot'>${medved('v','vel')}<div class='bubl'><span>${t.q}</span><button class='rep' data-a='rec'>🔊</button></div></div><div class='vizual'>${t.v||''}</div><div class='mozn ${t.cls||''}'>${t.o.map(function(o,k){return `<button class='mz c${k%4}' data-a='vyber' data-k='${k}'>${o.h}</button>`;}).join('')}</div></div><div class='pata' id='pata'></div>`;
+A.innerHTML=`<div class='lh'><button class='x' data-a='konec'>✕</button><div class='pruh'><div style='width:${Math.max(4,L.hot/L.n*100)}%'></div></div></div><div class='telo'><div class='ot'>${medved('v','vel')}<div class='bubl'><span>${t.q}</span><button class='rep' data-a='rec'>🔊</button></div></div><div class='vizual'>${t.v||''}</div> ${numeric(t)?keypad():''}<div class='mozn ${t.cls||''}' ${numeric(t)?"hidden style='display:none'":""}>${t.o.map(function(o,k){return `<button class='mz c${k%4}' data-a='vyber' data-k='${k}'>${o.h}</button>`;}).join('')}</div></div><div class='pata' id='pata'></div>`;
 rec(false);}
 function vyber(k){if(L.zam)return;L.zam=true;var t=L.t,ok=t.o[k].ok,b=A.querySelectorAll('.mz');
 b[k].className+=ok?' dobre':' spatne';if(!ok){t.o.forEach(function(o,j){if(o.ok)b[j].className+=' dobre';});}
@@ -369,6 +380,9 @@ else if(a=='vyzva')mix(1);
 else if(a=='slyst')tbSay();
 else if(a=='tr'){save.tr=k;uloz();domu();}
 else if(a=='zamek'){ton(200,0.2,0,'triangle');}
+else if(a=='key'){var out=document.getElementById('answer'),key=b.getAttribute('data-key');if(!L.zam&&out){if(key==='⌫')out.textContent=out.textContent.slice(0,-1);else if(out.textContent.length<10&&(key!=='−'||!out.textContent))out.textContent+=key;}}
+else if(a=='showchoices'){A.querySelector('.keypad').remove();var m=A.querySelector('.mozn');m.hidden=false;m.style.display='';}
+else if(a=='submitnum'){var out=document.getElementById('answer'),raw=out.textContent.replace('−','-');if(!/^-?\d+$/.test(raw)||L.zam)return;var t=L.t,idx=t.o.findIndex(function(o){return Number(o.h.replace('−','-'))===Number(raw);});if(idx<0){idx=t.o.findIndex(function(o){return !o.ok;});t.o[idx].h=esc(raw);A.querySelectorAll('.mz')[idx].textContent=raw;}A.querySelector('.keypad').remove();var m=A.querySelector('.mozn');m.hidden=false;m.style.display='';vyber(idx);}
 else if(a=='vyber')vyber(k);
 else if(a=='dal')dal();
 else if(a=='rec')rec(true);
