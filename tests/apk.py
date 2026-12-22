@@ -1,4 +1,4 @@
-from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 import json
 import subprocess
 import sys
@@ -19,4 +19,14 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         data = apk.read('assets/zvuk/' + mapping[key] + '.mp3')
         if len(data) < 1000 or not data.startswith((b'ID3', b'\xff\xfb', b'\xff\xf3', b'\xff\xf2')):
             sys.exit('Bad MP3 ' + key)
-    print('Verified APK assets and', len(expected), 'MP3 headers')
+    def decode(key):
+        audio = apk.read('assets/zvuk/' + mapping[key] + '.mp3')
+        result = subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-f', 'mp3', '-i', 'pipe:0',
+                                 '-ar', '8000', '-ac', '1', '-f', 's16le', 'pipe:1'],
+                                input=audio, capture_output=True, timeout=15)
+        if result.returncode or len(result.stdout)<800 or not any(result.stdout):
+            raise ValueError(f'Cannot decode {key} {result.stderr[:200]}')
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(decode, expected))
+    print('Decoded all', len(expected), 'offline MP3 files in the signed APK')

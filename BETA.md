@@ -14,7 +14,7 @@ Nastav KLIC_DIR na adresář s matematikanek.jks a heslo.txt.
 node tests/generators.cjs
 node tests/profiles.cjs
 python3 -m venv /tmp/mm-voice
-/tmp/mm-voice/bin/pip install edge-tts==7.2.7
+/tmp/mm-voice/bin/pip install 'edge-tts>=7.2.7,<8'
 /tmp/mm-voice/bin/python nastroje/dabing-beta.py
 bash sestav-apk.sh
 ```
