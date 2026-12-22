@@ -11,9 +11,6 @@ concurrency:
 jobs:
   sestav:
     runs-on: ubuntu-24.04
-    env:
-      KLIC: ${{ secrets.MATEMATIKANEK_KLIC }}
-      HESLO: ${{ secrets.MATEMATIKANEK_HESLO }}
     steps:
       - uses: actions/checkout@v5
       - name: JavaScript syntax
@@ -23,14 +20,22 @@ jobs:
           node tests/generators.cjs
       - name: Podpisovy klic
         id: klic
+        env:
+          KLIC: ${{ secrets.MATEMATIKANEK_KLIC }}
+          HESLO: ${{ secrets.MATEMATIKANEK_HESLO }}
         run: |
-          if [ -z "$KLIC" ] || [ -z "$HESLO" ]; then echo ::warning::Chybi Secrets MATEMATIKANEK_KLIC a MATEMATIKANEK_HESLO, APK se nesestavi.; exit 0; fi
+          if [ -z "$KLIC" ] || [ -z "$HESLO" ]; then echo ::warning::Chybi Secrets MATEMATIKANEK_KLIC a MATEMATIKANEK_HESLO, APK se nesestavi.; exit 1; fi
           bash nastroje/klic-z-githubu.sh
           echo mam=ano >> $GITHUB_OUTPUT
-      - if: steps.klic.outputs.mam == 'ano'
-        run: sudo apt-get update && sudo apt-get install -y aapt apksigner zipalign dalvik-exchange libandroid-23-java default-jdk-headless
-      - if: steps.klic.outputs.mam == 'ano'
-        run: bash sestav-apk.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - run: bash sestav-apk.sh
       - uses: actions/upload-artifact@v4
         if: steps.klic.outputs.mam == 'ano'
         with:

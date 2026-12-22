@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<manifest xmlns:android='http://schemas.android.com/apk/res/android' package='cz.krovak.matematikanek'>
+<manifest xmlns:android='http://schemas.android.com/apk/res/android'>
     <!-- Záměrně žádná oprávnění: bez internetu nejde načíst reklamu ani nic odeslat. -->
     <supports-screens android:smallScreens='true' android:normalScreens='true' android:largeScreens='true' android:xlargeScreens='true' android:resizeable='true'/>
     <uses-feature android:name='android.hardware.touchscreen' android:required='false'/>

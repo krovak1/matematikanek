@@ -9,7 +9,7 @@ source "$ROOT/nastroje/spolecne.sh"
 zkontroluj_slozku
 cd "$ROOT"
 SDK=$HOME/android-sdk
-BTV=34.0.0; PLV=android-34
+BTV=35.0.0; PLV=android-35
 
 echo "== Nastroje"
 dnf_kdyz_chybi javac java-latest-openjdk-devel
@@ -37,37 +37,20 @@ BT=$SDK/build-tools/$BTV; JAR=$SDK/platforms/$PLV/android.jar
 klic
 
 echo "== Sestavuji APK"
-V=$(tr -d '[:space:]' < VERSION); IFS=. read -r a b c <<< $V; KOD=$((a*10000+b*100+c))
-mkdir -p vystup
-prelozit() { # prelozit CESTA_K_JDK - javac + d8 s danym JDK
-  local JH=$1; rm -rf tmp; mkdir -p tmp/tridy
-  "$JH/bin/javac" -g:none -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath $JAR -d tmp/tridy $(find app/java -name '*.java') 2>&1 | grep -v -E 'warning|Picked up|JAVA_TOOL|^Note:' || true
-  test -f tmp/tridy/cz/krovak/matematikanek/MainActivity.class || return 1
-  JAVA_HOME=$JH PATH=$JH/bin:$PATH $BT/d8 --release --min-api 24 --lib $JAR --output tmp $(find tmp/tridy -name '*.class') || return 1
-  test -f tmp/classes.dex
-}
-jdk_cesta() { # jdk_cesta VERZE -> vypise cestu k JDK nebo nic
-  ls -d /usr/lib/jvm/java-$1-openjdk*/bin/javac 2>/dev/null | head -1 | xargs -r dirname | xargs -r dirname
-}
-HOTOVO_DEX=0
-for V_JDK in 17 21; do
-  JH=$(jdk_cesta $V_JDK)
-  if [ -z "$JH" ]; then sudo dnf install -y java-$V_JDK-openjdk-devel || true; JH=$(jdk_cesta $V_JDK); fi
-  [ -n "$JH" ] || continue
-  echo "Prekladam s JDK $V_JDK"
-  if prelozit "$JH"; then HOTOVO_DEX=1; break; fi
-done
-if [ $HOTOVO_DEX = 0 ]; then
-  JH=$(dirname $(dirname $(readlink -f $(command -v javac)))); echo "Zkousim systemove JDK"
-  prelozit "$JH" || { echo "Preklad Javy selhal."; exit 1; }
+V=$(tr -d '[:space:]' < VERSION)
+export ANDROID_HOME="$SDK" KLIC_DIR
+if ! command -v gradle >/dev/null; then
+  G="$HOME/.cache/matematikanek"
+  mkdir -p "$G"
+  if [ ! -x "$G/gradle-8.9/bin/gradle" ]; then
+    URL=https://services.gradle.org/distributions/gradle-8.9-bin.zip
+    curl -fsSL "$URL" -o "$G/gradle.zip"
+    echo "$(curl -fsSL "$URL.sha256")  $G/gradle.zip" | sha256sum -c -
+    unzip -qo "$G/gradle.zip" -d "$G"
+  fi
+  export PATH="$G/gradle-8.9/bin:$PATH"
 fi
-$BT/aapt package -f -M app/AndroidManifest.xml -S app/res -A app/assets -I $JAR --min-sdk-version 24 --target-sdk-version 34 --version-code $KOD --version-name $V -0 mp3 -F tmp/a.apk
-(cd tmp && $BT/aapt add a.apk classes.dex >/dev/null)
-$BT/zipalign -f 4 tmp/a.apk tmp/b.apk
-$BT/apksigner sign --ks $KLIC_DIR/matematikanek.jks --ks-pass file:$KLIC_DIR/heslo.txt --out vystup/Matematikanek-$V.apk tmp/b.apk
-rm -rf tmp vystup/*.idsig
-echo
-echo "HOTOVO: $ROOT/vystup/Matematikanek-$V.apk"
+bash sestav-apk.sh
 
 if [ "${1:-}" = "instaluj" ]; then
   dnf_kdyz_chybi adb android-tools

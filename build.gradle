@@ -1,0 +1,26 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+def releaseName = file('VERSION').text.trim()
+android {
+    namespace 'cz.krovak.matematikanek'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cz.krovak.matematikanek'
+        minSdk 24
+        targetSdk 34
+        versionName releaseName
+        // Previous stable 3.5.2 used 30502. Keep upgrade ordering independent of branding.
+        versionCode file('VERSION_CODE').text.trim().toInteger()
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'app/AndroidManifest.xml'
+            java.srcDirs = ['app/java']
+            res.srcDirs = ['app/res']
+            assets.srcDirs = ['app/assets']
+        }
+    }
+    androidResources { noCompress += ['mp3'] }
+}
