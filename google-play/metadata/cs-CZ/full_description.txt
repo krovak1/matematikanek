@@ -1,0 +1,10 @@
+Česká matematika pro 1. až 9. třídu. Funguje bez internetu, bez reklam a bez nákupů.
+
+• 116 témat v pěti úrovních obtížnosti
+• Počítání, čas, peníze, zlomky, procenta, geometrie, rovnice a další
+• Učebnice s výkladem a ukázkou řešení
+• Český hlas a nápověda při chybě
+• Denní výzva, nálepky, medaile a diplomy
+• Samostatné profily dětí a přenos postupu souborem
+
+Aplikace je zdarma, bez reklam a nákupů. Zdrojový kód: github.com/krovak1/matematikanek
